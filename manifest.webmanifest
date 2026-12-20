@@ -1,0 +1,19 @@
+{
+  "name": "小序 · 私人管家",
+  "short_name": "小序",
+  "description": "认真生活的私人管家：记账、月报、日程提醒、语音与票据识别。",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f5ef",
+  "theme_color": "#f7f5ef",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

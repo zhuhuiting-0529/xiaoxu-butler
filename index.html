@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#f7f5ef">
+  <meta name="description" content="小序私人管家：记账、月报、日程提醒、语音与图片识别。">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>小序 · 私人管家</title>
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.8 12 3.7l8.5 7.1v8.1a1.6 1.6 0 0 1-1.6 1.6H5.1a1.6 1.6 0 0 1-1.6-1.6v-8.1Z"/><path d="M9.1 20.5v-6.2h5.8v6.2"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7.2A2.2 2.2 0 0 1 6.2 5h11.6A2.2 2.2 0 0 1 20 7.2v10.6a2.2 2.2 0 0 1-2.2 2.2H6.2A2.2 2.2 0 0 1 4 17.8V7.2Z"/><path d="M4 8h16"/><path d="M15.2 12h4.3v3.2h-4.3a1.6 1.6 0 0 1 0-3.2Z"/><path d="M7 5V3.7h9.5V5"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5.3" width="17" height="15.2" rx="2.2"/><path d="M7.6 3.5v4M16.4 3.5v4M3.5 9.7h17"/><path d="M8 13.3h.1M12 13.3h.1M16 13.3h.1M8 17h.1M12 17h.1"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.7"/><path d="M4.5 20c.7-4 3.1-6 7.5-6s6.8 2 7.5 6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="8.4" y="3" width="7.2" height="11.5" rx="3.6"/><path d="M5.5 11.3a6.5 6.5 0 0 0 13 0M12 17.8v3.1M8.8 20.9h6.4"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.2A2.2 2.2 0 0 1 6.2 6h2l1.2-2h5.2l1.2 2h2A2.2 2.2 0 0 1 20 8.2v9.6a2.2 2.2 0 0 1-2.2 2.2H6.2A2.2 2.2 0 0 1 4 17.8V8.2Z"/><circle cx="12" cy="12.8" r="3.7"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 9.5a6 6 0 0 0-12 0c0 7-2.5 7.2-2.5 8.6h17c0-1.4-2.5-1.6-2.5-8.6Z"/><path d="M9.7 20.5h4.6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5.5 6.5 6.5L9 18.5"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+    <symbol id="i-bowl" viewBox="0 0 24 24"><path d="M4 11.5h16c0 4.7-3.2 7.7-8 7.7s-8-3-8-7.7Z"/><path d="M7 8.3c.4-1.4 1.7-1.4 2.1-2.8M12 8.3c.4-1.4 1.7-1.4 2.1-2.8M16.4 8.3c.4-1.4 1.7-1.4 2.1-2.8"/></symbol>
+    <symbol id="i-train" viewBox="0 0 24 24"><rect x="6" y="3.5" width="12" height="14" rx="2.8"/><path d="M6.2 11h11.6M9 20l1.6-2.5M15 20l-1.6-2.5M8.5 7h.1M15.5 7h.1"/><circle cx="8.8" cy="14" r="1"/><circle cx="15.2" cy="14" r="1"/></symbol>
+    <symbol id="i-shopping" viewBox="0 0 24 24"><path d="M5.5 8h13l1 12h-15l1-12Z"/><path d="M9 9.2V7a3 3 0 0 1 6 0v2.2"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.2c2.8-.8 5.5-.2 8 1.5v13c-2.5-1.7-5.2-2.3-8-1.5v-13ZM20 5.2c-2.8-.8-5.5-.2-8 1.5v13c2.5-1.7 5.2-2.3 8-1.5v-13Z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-4.5-8-10.3A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.7C20 15.5 12 20 12 20Z"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 8.7 12 11l3.7-2.3M12 11v6M8.6 12.5h6.8M8.6 15h6.8"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.7"/><path d="M12 7.2V12l3.2 2"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 5v14M15.5 5v14"/></symbol>
+    <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.4" r="7.3"/><path d="M12 9.3v4.1l2.7 1.7M9.2 4.2h5.6M12 4.2V2.7M18.7 6.2l1.4-1.4M5.3 6.2 3.9 4.8"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10c0 5.5-7 10.5-7 10.5S5 15.5 5 10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.7 6v5.2c0 4.7 3 8.2 7.3 9.8 4.3-1.6 7.3-5.1 7.3-9.8V6L12 3Z"/><path d="m8.7 12 2.2 2.2 4.4-4.5"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1A1.7 1.7 0 0 0 9 4.6 1.7 1.7 0 0 0 10 3V2.8h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1Z"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 20 4.2-1L19 8.2 15.8 5 5 15.8 4 20Z"/><path d="m13.8 7 3.2 3.2"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M9 7V4.5h6V7M7 7l.8 13h8.4L17 7M10 10.5v6M14 10.5v6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.8c.5 5.5 2.8 8 8.2 8.7-5.4.8-7.7 3.3-8.2 8.7-.5-5.4-2.8-7.9-8.2-8.7 5.4-.7 7.7-3.2 8.2-8.7Z"/><path d="M19 16.5c.2 2 1 2.8 3 3.1-2 .3-2.8 1.1-3 3.1-.2-2-1-2.8-3-3.1 2-.3 2.8-1.1 3-3.1Z"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M8 4H4v4M16 4h4v4M8 20H4v-4M16 20h4v-4M7 12h10"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M5 8.2A7.5 7.5 0 0 1 18.5 6L20 8M20 4v4h-4M19 15.8A7.5 7.5 0 0 1 5.5 18L4 16M4 20v-4h4"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7.5 10.5 12 15l4.5-4.5M4 20h16"/></symbol>
+  </svg>
+
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+
+  <div class="prototype-layout">
+    <aside class="desk-note">
+      <div class="desk-brand"><span class="brand-mark">序</span><span>小序 · 私人管家</span></div>
+      <p class="desk-kicker">MOBILE PROTOTYPE</p>
+      <h1>把琐碎交给我，<br>你只管好好生活。</h1>
+      <p class="desk-copy">这是一份可以直接在手机上操作的交互原型。记账与提醒会真实保存在当前设备；语音和图片识别提供了可体验的完整流程。</p>
+      <div class="desk-points">
+        <span>01 每天轻松记</span>
+        <span>02 到点有提醒</span>
+        <span>03 月末有交代</span>
+      </div>
+      <button class="desk-install" id="installBtnDesktop" type="button"><span>安装到手机桌面</span><svg class="icon"><use href="#i-download"></use></svg></button>
+      <p class="desk-hint">提示：也可将当前页面“添加到主屏幕”。</p>
+    </aside>
+
+    <div id="app" class="app-shell">
+      <main class="screens" id="screens">
+        <section class="screen active" id="screen-home" data-screen="home" aria-label="首页">
+          <header class="topbar home-topbar">
+            <div>
+              <p class="eyebrow" id="homeDate">12月20日 · 星期日</p>
+              <h2>下午好，林溪</h2>
+            </div>
+            <button class="avatar-btn" type="button" data-go="profile" aria-label="打开我的">
+              <span>溪</span><i class="presence"></i>
+            </button>
+          </header>
+          <div class="screen-content home-content">
+            <section class="butler-brief">
+              <div class="brief-head">
+                <span class="brief-orb"><svg class="icon"><use href="#i-spark"></use></svg></span>
+                <span>小序今日简报</span>
+                <span class="live-dot">实时</span>
+              </div>
+              <h3 id="briefTitle">今天很从容，只有一件事需要你上心。</h3>
+              <p id="briefCopy">距离「传播学论文初稿」还有 2 天，建议今晚完成资料整理。</p>
+              <button class="text-btn light" type="button" data-go="schedule">查看今日安排 <svg class="icon"><use href="#i-chevron"></use></svg></button>
+            </section>
+
+            <section class="home-metrics">
+              <article class="metric-card money-card" data-go="ledger">
+                <div class="metric-head">
+                  <span>本月结余</span>
+                  <span class="metric-icon"><svg class="icon"><use href="#i-wallet"></use></svg></span>
+                </div>
+                <strong id="homeBalance">¥ 3,628.00</strong>
+                <div class="metric-foot">
+                  <span class="trend-up">比上月多存 ¥486</span>
+                  <svg class="icon"><use href="#i-chevron"></use></svg>
+                </div>
+              </article>
+              <article class="metric-card task-card" data-go="schedule">
+                <div class="metric-head">
+                  <span>待办事务</span>
+                  <span class="metric-icon"><svg class="icon"><use href="#i-bell"></use></svg></span>
+                </div>
+                <strong><span id="homePendingCount">3</span><small> 件</small></strong>
+                <div class="metric-foot">
+                  <span id="homeNextHint">最近：2 天后</span>
+                  <svg class="icon"><use href="#i-chevron"></use></svg>
+                </div>
+              </article>
+            </section>
+
+            <section class="smart-entry-card" aria-label="文字与语音智能输入">
+              <div class="smart-entry-head">
+                <span class="entry-mark">序</span>
+                <div>
+                  <b>直接告诉小序</b>
+                  <small>打字或说话都可以，我来理解你的意思</small>
+                </div>
+                <span class="multi-mode"><i></i><i></i>文字 + 语音</span>
+              </div>
+              <form class="smart-entry-form" id="smartEntryForm">
+                <input id="smartEntryInput" type="text" maxlength="80" autocomplete="off" placeholder="如：午餐花了 28 元，或周五三点提醒我交报告" aria-label="输入要记的账或要设置的提醒">
+                <button class="entry-send" type="submit" aria-label="发送文字"><svg class="icon"><use href="#i-chevron"></use></svg></button>
+                <button class="entry-mic" id="smartEntryMic" type="button" aria-label="改用语音输入"><svg class="icon"><use href="#i-mic"></use></svg></button>
+              </form>
+              <div class="smart-entry-hints">
+                <span>试试</span>
+                <button type="button" data-smart-example="午餐花了28元">午餐花了 28 元</button>
+                <button type="button" data-smart-example="周五下午三点提醒我交传播学报告">周五三点交报告</button>
+              </div>
+            </section>
+
+            <section class="section-block">
+              <div class="section-heading">
+                <h3>快速记录</h3>
+                <span>说话、拍张照都可以</span>
+              </div>
+              <div class="quick-grid">
+                <button class="quick-action coral" type="button" data-open="expense">
+                  <span class="quick-icon"><svg class="icon"><use href="#i-edit"></use></svg></span>
+                  <strong>记一笔</strong><small>手动记收支</small>
+                </button>
+                <button class="quick-action green" type="button" id="homeVoiceBtn">
+                  <span class="quick-icon"><svg class="icon"><use href="#i-mic"></use></svg></span>
+                  <strong>说一句</strong><small>语音自动识别</small>
+                </button>
+                <button class="quick-action blue" type="button" id="homeScanBtn">
+                  <span class="quick-icon"><svg class="icon"><use href="#i-camera"></use></svg></span>
+                  <strong>拍票据</strong><small>识别金额商家</small>
+                </button>
+                <button class="quick-action amber" type="button" data-open="reminder">
+                  <span class="quick-icon"><svg class="icon"><use href="#i-bell"></use></svg></span>
+                  <strong>新提醒</strong><small>别错过重要事</small>
+                </button>
+              </div>
+              <button class="home-focus-card" type="button" data-go="focus">
+                <span class="home-focus-icon"><svg class="icon"><use href="#i-timer"></use></svg></span>
+                <span class="home-focus-copy">
+                  <small>番茄钟 · 专注一下</small>
+                  <b id="homeFocusTitle">25:00 · 番茄专注</b>
+                  <em id="homeFocusSub">把一件事，只做 25 分钟</em>
+                </span>
+                <span class="home-focus-side">
+                  <i id="homeFocusBadge">今日 0 个</i>
+                  <svg class="icon"><use href="#i-chevron"></use></svg>
+                </span>
+              </button>
+            </section>
+
+            <section class="section-block">
+              <div class="section-heading">
+                <h3>接下来</h3>
+                <button class="text-btn" type="button" data-go="schedule">全部 <svg class="icon"><use href="#i-chevron"></use></svg></button>
+              </div>
+              <div id="homeTimeline" class="home-timeline"></div>
+            </section>
+
+            <section class="section-block last-block">
+              <div class="section-heading">
+                <h3>最近账单</h3>
+                <button class="text-btn" type="button" data-go="ledger">账本 <svg class="icon"><use href="#i-chevron"></use></svg></button>
+              </div>
+              <div id="homeTransactions" class="compact-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="screen" id="screen-ledger" data-screen="ledger" aria-label="账本">
+          <header class="topbar">
+            <div>
+              <p class="eyebrow">我的账本</p>
+              <h2 id="ledgerMonthTitle">12月收支</h2>
+            </div>
+            <button class="icon-button" type="button" data-open="expense" aria-label="新增一笔">
+              <svg class="icon"><use href="#i-plus"></use></svg>
+            </button>
+          </header>
+          <div class="screen-content">
+            <section class="balance-hero">
+              <div class="balance-top">
+                <span>本月结余</span>
+                <span class="balance-month-chip" id="ledgerMonthChip">2026.12</span>
+              </div>
+              <strong id="ledgerBalance">¥3,628.00</strong>
+              <div class="balance-split">
+                <div><span>收入</span><b id="ledgerIncome">¥8,400.00</b></div>
+                <div><span>支出</span><b id="ledgerExpense">¥4,772.00</b></div>
+              </div>
+            </section>
+
+            <section class="insight-strip">
+              <span class="insight-icon"><svg class="icon"><use href="#i-spark"></use></svg></span>
+              <div>
+                <b>小序发现</b>
+                <p id="ledgerInsight">本月餐饮比上月少花 12%，照这个节奏，预算能剩 ¥680。</p>
+              </div>
+            </section>
+
+            <section class="card budget-card">
+              <div class="card-title-row">
+                <div>
+                  <p class="micro-label">本月预算</p>
+                  <h3>还剩 <span id="budgetRemaining">¥1,228</span></h3>
+                </div>
+                <div class="ring-chart" id="budgetRing" style="--p:62%">
+                  <div><b>62%</b><small>已使用</small></div>
+                </div>
+              </div>
+              <div class="budget-row">
+                <span>已用 <b id="budgetSpent">¥2,772</b></span>
+                <span>预算 <b id="budgetTotal">¥4,000</b></span>
+              </div>
+              <div class="progress-track"><i id="budgetProgress" style="width:62%"></i></div>
+            </section>
+
+            <section class="card trend-card">
+              <div class="card-title-row">
+                <div>
+                  <p class="micro-label">近 7 天支出</p>
+                  <h3 id="weekTotal">¥705.50</h3>
+                </div>
+                <span class="subtle-chip" id="weekCompare">较上周 -8%</span>
+              </div>
+              <div class="spark-bars" id="weekBars" aria-label="近七天支出柱状图"></div>
+              <div class="bar-labels" id="weekLabels"></div>
+            </section>
+
+            <section class="section-block">
+              <div class="section-heading">
+                <h3>钱都花去哪儿了</h3>
+                <span id="categoryCount">5 个分类</span>
+              </div>
+              <div id="categoryList" class="category-list"></div>
+            </section>
+
+            <section class="section-block last-block">
+              <div class="section-heading">
+                <h3>本月明细</h3>
+                <button class="text-btn" type="button" id="openReportBtn">月度总结 <svg class="icon"><use href="#i-chevron"></use></svg></button>
+              </div>
+              <div id="ledgerTransactions" class="transaction-list"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="screen" id="screen-schedule" data-screen="schedule" aria-label="日程提醒">
+          <header class="topbar">
+            <div>
+              <p class="eyebrow">日程与提醒</p>
+              <h2>我替你记着</h2>
+            </div>
+            <button class="icon-button coral-bg" type="button" data-open="reminder" aria-label="新增提醒">
+              <svg class="icon"><use href="#i-plus"></use></svg>
+            </button>
+          </header>
+          <div class="screen-content">
+            <section class="week-strip">
+              <button class="week-arrow" type="button" aria-label="上一周"><svg class="icon flip"><use href="#i-chevron"></use></svg></button>
+              <div class="week-days" id="weekDays"></div>
+              <button class="week-arrow" type="button" aria-label="下一周"><svg class="icon"><use href="#i-chevron"></use></svg></button>
+            </section>
+
+            <section class="schedule-summary">
+              <div>
+                <span class="pulse-dot"></span>
+                <p><b id="scheduleSummaryTitle">未来 7 天有 3 件要事</b><small id="scheduleSummaryCopy">最近一件在 2 天后</small></p>
+              </div>
+              <span class="summary-orb"><svg class="icon"><use href="#i-spark"></use></svg></span>
+            </section>
+
+            <div class="segmented" id="scheduleTabs">
+              <button class="active" type="button" data-schedule-tab="upcoming">待完成 <span id="pendingTabCount">3</span></button>
+              <button type="button" data-schedule-tab="done">已完成</button>
+            </div>
+
+            <div id="scheduleGroups" class="schedule-groups"></div>
+
+            <button class="voice-capture-banner" type="button" id="scheduleVoiceBtn">
+              <span class="voice-wave">
+                <i></i><i></i><i></i><i></i><i></i>
+              </span>
+              <span><b>打字或说话都可以</b><small>“周五下午三点提醒我交报告”</small></span>
+              <svg class="icon"><use href="#i-chevron"></use></svg>
+            </button>
+          </div>
+        </section>
+
+        <section class="screen focus-screen" id="screen-focus" data-screen="focus" aria-label="番茄专注">
+          <header class="focus-topbar">
+            <button class="focus-back" id="focusBackBtn" type="button">
+              <svg class="icon flip"><use href="#i-chevron"></use></svg><span>回到今天</span>
+            </button>
+            <div class="focus-title"><small>XIAOXU FOCUS</small><h2>番茄专注</h2></div>
+            <span class="focus-leaf"><svg class="icon"><use href="#i-timer"></use></svg></span>
+          </header>
+
+          <div class="focus-mode-tabs" id="focusModeTabs" role="tablist" aria-label="计时模式">
+            <button class="active" type="button" role="tab" data-focus-mode="focus"><b>专注</b><span>25 分钟</span></button>
+            <button type="button" role="tab" data-focus-mode="short"><b>小憩</b><span>5 分钟</span></button>
+            <button type="button" role="tab" data-focus-mode="long"><b>长休</b><span>15 分钟</span></button>
+          </div>
+
+          <section class="focus-timer-card">
+            <div class="focus-card-head">
+              <span><i></i><b id="focusModeStatus">准备专注</b></span>
+              <button id="focusFullscreenBtn" type="button" aria-label="全屏专注">
+                <svg class="icon"><use href="#i-chevron"></use></svg>
+              </button>
+            </div>
+            <div class="focus-ring-wrap">
+              <svg class="focus-ring" viewBox="0 0 250 250" aria-hidden="true">
+                <defs>
+                  <linearGradient id="focusGradient" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#ffb092"/>
+                    <stop offset="1" stop-color="#f47c5f"/>
+                  </linearGradient>
+                </defs>
+                <circle class="focus-ring-track" cx="125" cy="125" r="108"></circle>
+                <circle class="focus-ring-progress" id="focusRingProgress" cx="125" cy="125" r="108"></circle>
+              </svg>
+              <div class="focus-ring-inner">
+                <span class="focus-ring-label" id="focusRingLabel">FOCUS</span>
+                <strong id="focusTimeDisplay">25:00</strong>
+                <small id="focusStateDisplay">准备好了就开始</small>
+              </div>
+              <span class="focus-orbit-dot"></span>
+            </div>
+            <div class="focus-running-task">
+              <span><svg class="icon"><use href="#i-spark"></use></svg></span>
+              <div><small>这一轮专注</small><b id="focusRunningLabel">自由专注</b></div>
+            </div>
+          </section>
+
+          <section class="focus-task-picker">
+            <div class="focus-picker-head">
+              <div><small>选择本轮目标</small><b>只选一件事，其余先放一边</b></div>
+              <svg class="icon"><use href="#i-edit"></use></svg>
+            </div>
+            <select id="focusTaskSelect" aria-label="选择本轮专注目标">
+              <option value="自由专注">自由专注</option>
+            </select>
+          </section>
+
+          <div class="focus-controls">
+            <button class="focus-reset-btn" id="focusResetBtn" type="button" aria-label="重置计时">
+              <svg class="icon"><use href="#i-repeat"></use></svg><span>重置</span>
+            </button>
+            <button class="focus-main-btn" id="focusToggleBtn" type="button">
+              <span><svg class="icon"><use href="#i-clock"></use></svg><b>开始专注</b></span>
+            </button>
+            <button class="focus-skip-btn" id="focusSkipBtn" type="button" aria-label="跳过当前计时">
+              <svg class="icon"><use href="#i-chevron"></use></svg><span>跳过</span>
+            </button>
+          </div>
+
+          <section class="focus-summary">
+            <div class="focus-summary-title"><h3>今日专注</h3><span id="focusTodayDate">12月20日</span></div>
+            <div class="focus-stats">
+              <div><span class="focus-stat-icon coral"><svg class="icon"><use href="#i-timer"></use></svg></span><p><b id="focusTodayCount">0</b><small>完成番茄</small></p></div>
+              <div><span class="focus-stat-icon green"><svg class="icon"><use href="#i-clock"></use></svg></span><p><b><span id="focusTodayMinutes">0</span><i> 分钟</i></b><small>专注时长</small></p></div>
+              <div><span class="focus-stat-icon amber"><svg class="icon"><use href="#i-spark"></use></svg></span><p><b><span id="focusStreak">0</span><i> 天</i></b><small>连续专注</small></p></div>
+            </div>
+          </section>
+
+          <section class="focus-history-section">
+            <div class="section-heading">
+              <h3>最近完成</h3>
+              <span>每一次专注都算数</span>
+            </div>
+            <div id="focusHistory" class="focus-history"></div>
+          </section>
+        </section>
+
+        <section class="screen" id="screen-profile" data-screen="profile" aria-label="我的">
+          <header class="topbar">
+            <div>
+              <p class="eyebrow">管家设置</p>
+              <h2>我的小序</h2>
+            </div>
+            <button class="icon-button" type="button" aria-label="设置">
+              <svg class="icon"><use href="#i-settings"></use></svg>
+            </button>
+          </header>
+          <div class="screen-content">
+            <section class="profile-card">
+              <div class="profile-avatar">溪</div>
+              <div>
+                <h3>林溪</h3>
+                <p>小序已陪伴你 28 天</p>
+              </div>
+              <span class="profile-level"><svg class="icon"><use href="#i-spark"></use></svg> 井然有序</span>
+            </section>
+
+            <section class="privacy-card">
+              <span class="privacy-icon"><svg class="icon"><use href="#i-shield"></use></svg></span>
+              <div>
+                <p class="micro-label">隐私与安全</p>
+                <h3>你的数据，只属于你</h3>
+                <p>账目与日程默认保存在这台设备，不会用于广告画像。你可以随时导出或清空。</p>
+              </div>
+            </section>
+
+            <section class="settings-group">
+              <p class="group-label">智能记录</p>
+              <button class="setting-row" type="button" id="settingsVoice">
+                <span class="setting-icon green"><svg class="icon"><use href="#i-mic"></use></svg></span>
+                <span><b>语音识别</b><small>普通话 · 说出收支或提醒</small></span>
+                <span class="status-chip">可用</span><svg class="icon chevron"><use href="#i-chevron"></use></svg>
+              </button>
+              <button class="setting-row" type="button" id="settingsScan">
+                <span class="setting-icon blue"><svg class="icon"><use href="#i-scan"></use></svg></span>
+                <span><b>票据识别</b><small>提取商家、金额与日期</small></span>
+                <span class="status-chip">演示</span><svg class="icon chevron"><use href="#i-chevron"></use></svg>
+              </button>
+            </section>
+
+            <section class="settings-group">
+              <p class="group-label">提醒与数据</p>
+              <button class="setting-row" type="button" id="notificationRow">
+                <span class="setting-icon amber"><svg class="icon"><use href="#i-bell"></use></svg></span>
+                <span><b>系统通知</b><small id="notificationDesc">开启后，本页打开时到点提醒</small></span>
+                <span class="toggle" id="notificationToggle"><i></i></span>
+              </button>
+              <button class="setting-row" type="button" id="exportRow">
+                <span class="setting-icon neutral"><svg class="icon"><use href="#i-download"></use></svg></span>
+                <span><b>导出我的数据</b><small>下载为 JSON 文件</small></span>
+                <svg class="icon chevron"><use href="#i-chevron"></use></svg>
+              </button>
+              <button class="setting-row danger" type="button" id="resetRow">
+                <span class="setting-icon red"><svg class="icon"><use href="#i-trash"></use></svg></span>
+                <span><b>恢复演示数据</b><small>清除本机修改并重新开始</small></span>
+                <svg class="icon chevron"><use href="#i-chevron"></use></svg>
+              </button>
+            </section>
+
+            <section class="settings-group">
+              <p class="group-label">更多</p>
+              <button class="setting-row" type="button" id="installBtnMobile">
+                <span class="setting-icon green"><svg class="icon"><use href="#i-download"></use></svg></span>
+                <span><b>安装到桌面</b><small>像 App 一样全屏使用</small></span>
+                <svg class="icon chevron"><use href="#i-chevron"></use></svg>
+              </button>
+              <button class="setting-row" type="button" data-go="ledger">
+                <span class="setting-icon coral"><svg class="icon"><use href="#i-spark"></use></svg></span>
+                <span><b>本月生活报告</b><small>收支、预算与消费洞察</small></span>
+                <svg class="icon chevron"><use href="#i-chevron"></use></svg>
+              </button>
+            </section>
+            <p class="version-note">小序 Xiaoxu · Prototype 0.1<br>认真生活，也认真照顾你的每一件小事。</p>
+          </div>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="主导航">
+        <button class="nav-item active" type="button" data-nav="home">
+          <svg class="icon"><use href="#i-home"></use></svg><span>今天</span>
+        </button>
+        <button class="nav-item" type="button" data-nav="ledger">
+          <svg class="icon"><use href="#i-wallet"></use></svg><span>账本</span>
+        </button>
+        <div class="nav-spacer"></div>
+        <button class="nav-item" type="button" data-nav="schedule">
+          <span class="nav-badge" id="navBadge">3</span>
+          <svg class="icon"><use href="#i-calendar"></use></svg><span>日程</span>
+        </button>
+        <button class="nav-item" type="button" data-nav="profile">
+          <svg class="icon"><use href="#i-user"></use></svg><span>我的</span>
+        </button>
+      </nav>
+      <button class="center-action" id="centerAddBtn" type="button" aria-label="快捷记录">
+        <span><svg class="icon"><use href="#i-plus"></use></svg></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- 快捷添加菜单 -->
+  <div class="sheet-layer" id="addMenuLayer" aria-hidden="true">
+    <div class="sheet-backdrop" data-close="addMenu"></div>
+    <section class="bottom-sheet add-menu-sheet" role="dialog" aria-modal="true" aria-label="快捷记录">
+      <div class="sheet-handle"></div>
+      <div class="add-menu-head">
+        <div><p class="eyebrow">想记点什么？</p><h3>小序来帮你</h3></div>
+        <button class="round-close" type="button" data-close="addMenu" aria-label="关闭"><svg class="icon"><use href="#i-close"></use></svg></button>
+      </div>
+      <div class="add-menu-grid">
+        <button type="button" data-open="expense"><span class="menu-orb coral"><svg class="icon"><use href="#i-edit"></use></svg></span><b>记一笔</b><small>手动输入收支</small></button>
+        <button type="button" id="menuVoiceBtn"><span class="menu-orb green"><svg class="icon"><use href="#i-mic"></use></svg></span><b>说一句</b><small>语音自动记账</small></button>
+        <button type="button" id="menuScanBtn"><span class="menu-orb blue"><svg class="icon"><use href="#i-camera"></use></svg></span><b>拍票据</b><small>图片识别记账</small></button>
+        <button type="button" data-open="reminder"><span class="menu-orb amber"><svg class="icon"><use href="#i-bell"></use></svg></span><b>加提醒</b><small>考试、DDL、预约</small></button>
+      </div>
+    </section>
+  </div>
+
+  <!-- 记一笔 -->
+  <div class="sheet-layer modal-layer" id="expenseLayer" aria-hidden="true">
+    <div class="sheet-backdrop" data-close="expense"></div>
+    <section class="bottom-sheet full-sheet" role="dialog" aria-modal="true" aria-labelledby="expenseTitle">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <button class="sheet-text-btn" type="button" data-close="expense">取消</button>
+        <h3 id="expenseTitle">记一笔</h3>
+        <button class="sheet-text-btn strong" type="button" id="saveTransactionBtn">保存</button>
+      </div>
+      <div class="sheet-body expense-body">
+        <div class="segmented compact" id="transactionTypeTabs">
+          <button class="active" type="button" data-tx-type="expense">支出</button>
+          <button type="button" data-tx-type="income">收入</button>
+        </div>
+        <div class="amount-entry">
+          <label for="transactionAmount">金额</label>
+          <div><span>¥</span><input id="transactionAmount" inputmode="decimal" type="number" min="0" step="0.01" placeholder="0.00"></div>
+        </div>
+        <div class="smart-input-strip">
+          <button type="button" id="inlineVoiceBtn"><span><svg class="icon"><use href="#i-mic"></use></svg></span><b>说一句自动填</b><small id="voiceInlineHint">例：“午餐花了 28 元”</small><svg class="icon chevron"><use href="#i-chevron"></use></svg></button>
+        </div>
+        <div class="form-block">
+          <div class="form-label"><span>分类</span><small>点击选择</small></div>
+          <div class="category-picker" id="categoryPicker"></div>
+        </div>
+        <div class="form-block">
+          <div class="form-label"><span>补充信息</span><small>选填</small></div>
+          <div class="field-with-icon">
+            <svg class="icon"><use href="#i-edit"></use></svg>
+            <input id="transactionNote" type="text" maxlength="40" placeholder="例如：和同事的午餐">
+            <button type="button" id="transactionScanMini" aria-label="拍票据"><svg class="icon"><use href="#i-camera"></use></svg></button>
+          </div>
+        </div>
+        <div class="form-row two">
+          <label class="mini-field"><span>日期</span><input id="transactionDate" type="date"></label>
+          <label class="mini-field"><span>账户</span><select id="transactionAccount"><option>微信支付</option><option>支付宝</option><option>银行卡</option><option>现金</option></select></label>
+        </div>
+        <button class="primary-btn" type="button" id="saveTransactionPrimary"><span>保存这笔记录</span><svg class="icon"><use href="#i-check"></use></svg></button>
+      </div>
+    </section>
+  </div>
+
+  <!-- 新提醒 -->
+  <div class="sheet-layer modal-layer" id="reminderLayer" aria-hidden="true">
+    <div class="sheet-backdrop" data-close="reminder"></div>
+    <section class="bottom-sheet full-sheet" role="dialog" aria-modal="true" aria-labelledby="reminderTitle">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <button class="sheet-text-btn" type="button" data-close="reminder">取消</button>
+        <h3 id="reminderTitle">新提醒</h3>
+        <button class="sheet-text-btn strong" type="button" id="saveReminderTop">保存</button>
+      </div>
+      <div class="sheet-body reminder-body">
+        <div class="reminder-voice-suggestion">
+          <span class="voice-mini"><svg class="icon"><use href="#i-mic"></use></svg></span>
+          <p><b>直接告诉小序</b><small>“周六上午十点提醒我去医院复诊”</small></p>
+          <button type="button" id="reminderVoiceBtn">说一句</button>
+        </div>
+        <label class="big-input-field">
+          <span>要做什么</span>
+          <input id="reminderTitleInput" type="text" maxlength="42" placeholder="例如：交传播学论文初稿">
+        </label>
+        <div class="form-block">
+          <div class="form-label"><span>事项类型</span></div>
+          <div class="type-picker" id="reminderTypePicker">
+            <button class="active" type="button" data-reminder-type="考试"><span>考</span>考试</button>
+            <button type="button" data-reminder-type="DDL"><span>稿</span>DDL</button>
+            <button type="button" data-reminder-type="预约"><span>约</span>预约</button>
+            <button type="button" data-reminder-type="其他"><span>事</span>其他</button>
+          </div>
+        </div>
+        <div class="form-row two">
+          <label class="mini-field"><span>日期</span><input id="reminderDateInput" type="date"></label>
+          <label class="mini-field"><span>时间</span><input id="reminderTimeInput" type="time"></label>
+        </div>
+        <div class="form-block">
+          <div class="form-label"><span>提前提醒</span></div>
+          <div class="chip-row" id="reminderOffsetPicker">
+            <button type="button" data-offset="15">提前 15 分钟</button>
+            <button class="active" type="button" data-offset="60">提前 1 小时</button>
+            <button type="button" data-offset="1440">提前 1 天</button>
+          </div>
+        </div>
+        <div class="form-block">
+          <div class="form-label"><span>备注与地点</span><small>选填</small></div>
+          <div class="field-with-icon">
+            <svg class="icon"><use href="#i-pin"></use></svg>
+            <input id="reminderNoteInput" type="text" maxlength="80" placeholder="补充材料、地点或其他说明">
+          </div>
+        </div>
+        <button class="primary-btn" type="button" id="saveReminderPrimary"><span>交给小序记住</span><svg class="icon"><use href="#i-check"></use></svg></button>
+      </div>
+    </section>
+  </div>
+
+  <!-- 图片识别 -->
+  <div class="sheet-layer modal-layer scan-layer" id="scanLayer" aria-hidden="true">
+    <div class="sheet-backdrop" data-close="scan"></div>
+    <section class="bottom-sheet full-sheet scan-sheet" role="dialog" aria-modal="true" aria-labelledby="scanTitle">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <button class="sheet-text-btn" type="button" data-close="scan">取消</button>
+        <h3 id="scanTitle">识别票据</h3>
+        <span class="sheet-text-btn placeholder"> </span>
+      </div>
+      <div class="scan-body">
+        <div id="scanUploadStage" class="scan-upload-stage">
+          <div class="scan-illustration">
+            <span class="scan-corner c1"></span><span class="scan-corner c2"></span><span class="scan-corner c3"></span><span class="scan-corner c4"></span>
+            <div class="receipt-demo">
+              <span class="receipt-logo">序</span>
+              <i></i><i></i><i class="short"></i>
+              <b>¥ 28.50</b>
+            </div>
+            <span class="scan-line"></span>
+          </div>
+          <h3>拍下小票，剩下的交给我</h3>
+          <p>自动提取商家、金额、日期和消费品类，保存前都可以修改。</p>
+          <div class="scan-actions">
+            <button class="primary-btn" type="button" id="chooseImageBtn"><span><svg class="icon"><use href="#i-camera"></use></svg>拍照或从相册选</span></button>
+            <input id="imageFileInput" type="file" accept="image/*" capture="environment" hidden>
+          </div>
+          <div class="scan-privacy"><svg class="icon"><use href="#i-shield"></use></svg><span>原型模式：图片只在当前设备预览，不会上传。</span></div>
+        </div>
+
+        <div id="scanProcessingStage" class="scan-processing-stage" hidden>
+          <div class="image-preview-wrap">
+            <img id="scanPreview" alt="待识别的票据图片">
+            <span class="preview-corner p1"></span><span class="preview-corner p2"></span><span class="preview-corner p3"></span><span class="preview-corner p4"></span>
+            <span class="preview-scan-line"></span>
+          </div>
+          <div class="processing-copy">
+            <span class="processing-spinner"></span>
+            <div><b id="processingTitle">正在看懂这张票据…</b><small id="processingStep">读取商家与日期</small></div>
+          </div>
+          <div class="processing-steps"><i class="active"></i><i class="active-half"></i><i></i></div>
+        </div>
+
+        <div id="scanResultStage" class="scan-result-stage" hidden>
+          <div class="result-banner">
+            <span><svg class="icon"><use href="#i-spark"></use></svg></span>
+            <div><b>识别完成，已为你整理好</b><small id="ocrDemoNotice">原型演示结果，请核对后保存</small></div>
+          </div>
+          <div class="ocr-summary-card">
+            <div class="ocr-merchant-icon" id="ocrMerchantIcon">咖</div>
+            <div><span>识别到一笔支出</span><h3 id="ocrMerchant">瑞幸咖啡</h3><p id="ocrMeta">12月20日 · 餐饮</p></div>
+            <strong id="ocrAmount">¥28.50</strong>
+          </div>
+          <div class="ocr-fields">
+            <label><span>商家</span><input id="ocrMerchantInput" value="瑞幸咖啡"></label>
+            <label><span>金额</span><input id="ocrAmountInput" type="number" inputmode="decimal" step="0.01" value="28.50"></label>
+            <label><span>分类</span><select id="ocrCategoryInput"><option>餐饮</option><option>交通</option><option>购物</option><option>学习</option><option>居住</option><option>娱乐</option></select></label>
+            <label><span>日期</span><input id="ocrDateInput" type="date"></label>
+          </div>
+          <div class="ocr-confidence"><svg class="icon"><use href="#i-shield"></use></svg><span>金额识别置信度 96%，请重点核对个位与小数点。</span></div>
+          <button class="primary-btn" type="button" id="saveOcrBtn"><span>确认并记入账本</span><svg class="icon"><use href="#i-check"></use></svg></button>
+          <button class="secondary-text-btn" type="button" id="rescanBtn">重新选择图片</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 语音浮层 -->
+  <div class="voice-layer" id="voiceLayer" aria-hidden="true">
+    <div class="voice-backdrop"></div>
+    <section class="voice-panel" role="dialog" aria-modal="true" aria-label="语音输入">
+      <button class="voice-close" id="voiceCloseBtn" type="button" aria-label="关闭语音"><svg class="icon"><use href="#i-close"></use></svg></button>
+      <div class="voice-status"><span class="rec-dot"></span><span id="voiceStatusText">正在听你说</span></div>
+      <div class="voice-orb" id="voiceOrb">
+        <span class="orb-ring r1"></span><span class="orb-ring r2"></span><span class="orb-ring r3"></span>
+        <svg class="icon"><use href="#i-mic"></use></svg>
+      </div>
+      <h3 id="voiceHeadline">试着说一句话</h3>
+      <p id="voiceTranscript">例如：“午餐花了 28 元”或“周五下午三点提醒我交报告”</p>
+      <form class="voice-type-form" id="voiceTypeForm">
+        <input id="voiceTypeInput" type="text" maxlength="80" autocomplete="off" placeholder="也可以直接在这里打字…" aria-label="输入文字给小序">
+        <button type="submit" aria-label="发送文字"><svg class="icon"><use href="#i-chevron"></use></svg></button>
+      </form>
+      <div class="voice-examples">
+        <button type="button" data-voice-sample="午餐花了28元">午餐花了 28 元</button>
+        <button type="button" data-voice-sample="这个月工资到账8400元">工资到账 8400 元</button>
+        <button type="button" data-voice-sample="周五下午三点提醒我交传播学报告">周五下午三点提醒我交报告</button>
+      </div>
+      <div class="voice-actions" id="voiceActions" hidden>
+        <button class="voice-cancel" type="button" id="voiceCancelAction">重新说</button>
+        <button class="voice-confirm" type="button" id="voiceConfirmAction"><svg class="icon"><use href="#i-check"></use></svg><span>确认</span></button>
+      </div>
+      <button class="voice-fallback" id="voiceFallbackBtn" type="button" hidden>使用示例继续体验</button>
+    </section>
+  </div>
+
+  <!-- 月度总结 -->
+  <div class="sheet-layer modal-layer report-layer" id="reportLayer" aria-hidden="true">
+    <div class="sheet-backdrop" data-close="report"></div>
+    <section class="bottom-sheet full-sheet report-sheet" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <span class="sheet-text-btn placeholder"> </span>
+        <h3 id="reportTitle">12 月生活账单</h3>
+        <button class="round-close dark" type="button" data-close="report" aria-label="关闭"><svg class="icon"><use href="#i-close"></use></svg></button>
+      </div>
+      <div class="report-body">
+        <section class="report-cover">
+          <p>2026.12 · MONTHLY NOTE</p>
+          <h2>这个月，你把钱<br>花在了想要的生活上。</h2>
+          <div class="report-total"><span>本月净结余</span><strong id="reportBalance">¥3,628.00</strong></div>
+          <div class="report-cover-orb o1"></div><div class="report-cover-orb o2"></div>
+        </section>
+        <section class="report-section">
+          <div class="report-section-title"><span>01</span><h3>收支一览</h3></div>
+          <div class="report-numbers">
+            <div><span>收入</span><b id="reportIncome">¥8,400</b><small>固定收入占 100%</small></div>
+            <div><span>支出</span><b id="reportExpense">¥4,772</b><small id="reportCompare">较上月 +6.3%</small></div>
+          </div>
+        </section>
+        <section class="report-section">
+          <div class="report-section-title"><span>02</span><h3>消费重心</h3></div>
+          <div class="report-cats" id="reportCategories"></div>
+        </section>
+        <section class="report-section report-insight">
+          <div class="report-section-title"><span>03</span><h3>小序想对你说</h3></div>
+          <blockquote id="reportQuote">“餐饮支出比上月少了 12%，学习投入多了 18%。你没有刻意节省，只是把钱放到了更在意的地方。”</blockquote>
+          <div class="report-tip"><svg class="icon"><use href="#i-spark"></use></svg><p><b>下月小建议</b><span id="reportTip">把娱乐预算设为 ¥600，月底更从容。</span></p></div>
+        </section>
+        <button class="primary-btn report-save" type="button" id="reportShareBtn"><span>保存这份月度总结</span><svg class="icon"><use href="#i-download"></use></svg></button>
+        <p class="report-footnote">总结由你的本地账单生成，仅保存在此设备。</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-icon"><svg class="icon"><use href="#i-check"></use></svg></span><span id="toastText">已保存</span></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
