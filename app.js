@@ -42,6 +42,7 @@
   let focusTickHandle = null;
   let editingTransactionId = null;
   let editingReminderId = null;
+  let editingTodoId = null;
   let expenseType = "expense";
   let selectedCategory = "餐饮";
   let reminderType = "考试";
@@ -193,6 +194,22 @@
         reminder("口腔科复诊", "预约", 4, "10:00", 60, "带上医保卡与既往病历"),
         reminder("市场调研方法期末考", "考试", 7, "09:00", 1440, "第三教学楼 402，记得带学生证")
       ],
+      todos: [
+        {
+          id: "seed-todo-1",
+          title: "整理论文资料 30 分钟",
+          date: dateKey(now),
+          done: false,
+          createdAt: Date.now() - 1000
+        },
+        {
+          id: "seed-todo-2",
+          title: "确认周末行程",
+          date: dateKey(now),
+          done: true,
+          createdAt: Date.now() - 2000
+        }
+      ],
       settings: {
         notificationsRequested: false
       },
@@ -245,6 +262,7 @@
     if (!Array.isArray(parsed.focus.sessions)) parsed.focus.sessions = [];
     if (!Object.prototype.hasOwnProperty.call(parsed.focus, "active")) parsed.focus.active = null;
     if (!parsed.settings) parsed.settings = { notificationsRequested: false };
+    if (!Array.isArray(parsed.todos)) parsed.todos = [];
     return parsed;
   }
 
@@ -310,6 +328,20 @@
       .sort((a, b) => reminderTimestamp(a) - reminderTimestamp(b));
   }
 
+  function sortedPendingTodos() {
+    return state.todos
+      .filter((todo) => !todo.done)
+      .slice()
+      .sort((a, b) => {
+        if (a.date !== b.date) return a.date.localeCompare(b.date);
+        return (a.createdAt || 0) - (b.createdAt || 0);
+      });
+  }
+
+  function pendingAgendaCount() {
+    return sortedPendingReminders().length + sortedPendingTodos().length;
+  }
+
   function reminderTimestamp(reminder) {
     const date = parseDateKey(reminder.date);
     const [hours, minutes] = reminder.time.split(":").map(Number);
@@ -323,6 +355,7 @@
 
   function renderAll() {
     renderHome();
+    renderTodayPlan();
     renderLedger();
     renderSchedule();
     renderProfileState();
@@ -336,11 +369,13 @@
     const summary = financialSummary();
     const pending = sortedPendingReminders();
     const next = pending[0];
+    const todayTodoCount = state.todos.filter((todo) => !todo.done && todo.date === dateKey(now)).length;
+    const totalPending = pendingAgendaCount();
 
     $("#homeBalance").textContent = formatMoney(summary.balance);
-    $("#homePendingCount").textContent = pending.length;
-    $("#navBadge").textContent = pending.length;
-    $("#navBadge").style.display = pending.length ? "grid" : "none";
+    $("#homePendingCount").textContent = totalPending;
+    $("#navBadge").textContent = totalPending;
+    $("#navBadge").style.display = totalPending ? "grid" : "none";
 
     if (next) {
       const diff = Math.max(0, daysUntil(next.date));
@@ -352,10 +387,14 @@
       $("#briefCopy").textContent = diff <= 1
         ? `「${next.title}」将在${diff === 0 ? "今天" : "明天"} ${next.time} 到来，提前准备会更安心。`
         : `距离「${next.title}」还有 ${diff} 天，建议先完成资料整理。`;
+    } else if (todayTodoCount) {
+      $("#homeNextHint").textContent = `今日计划：${todayTodoCount} 项`;
+      $("#briefTitle").textContent = "今天没有紧急期限，按你的计划慢慢推进。";
+      $("#briefCopy").textContent = `还有 ${todayTodoCount} 件今日计划没有完成，做完一件就勾掉一件。`;
     } else {
       $("#homeNextHint").textContent = "目前无待办";
       $("#briefTitle").textContent = "今天的安排都完成了，好好休息。";
-      $("#briefCopy").textContent = "小序会继续替你留意接下来的事务，也可以随手记下一件新提醒。";
+      $("#briefCopy").textContent = "小序会继续替你留意接下来的事务，也可以随手添加一件今日计划。";
     }
 
     const upcoming = pending.slice(0, 3);
@@ -363,13 +402,34 @@
       ? upcoming.map((reminder) => homeEventMarkup(reminder)).join("")
       : emptyMarkup("i-check", "今天没有待办", "有新安排时，随时告诉我");
 
-    const recent = state.transactions
+  }
+
+  function renderTodayPlan() {
+    const todayKey = dateKey(new Date());
+    const todos = state.todos
+      .filter((todo) => todo.date === todayKey)
       .slice()
-      .sort(sortTransactions)
-      .slice(0, 3);
-    $("#homeTransactions").innerHTML = recent.length
-      ? recent.map((tx) => compactTransactionMarkup(tx)).join("")
-      : `<div class="empty-state"><b>还没有账单</b><p>记下第一笔，月底就能看到总结</p></div>`;
+      .sort((a, b) => Number(a.done) - Number(b.done) || (a.createdAt || 0) - (b.createdAt || 0));
+    const completed = todos.filter((todo) => todo.done).length;
+    const remaining = todos.length - completed;
+    const progress = todos.length ? Math.round((completed / todos.length) * 100) : 0;
+
+    $("#todayPlanProgress").textContent = `${completed} / ${todos.length}`;
+    $("#todayPlanProgressBar").style.width = `${progress}%`;
+    $("#todayPlanHeadline").textContent = !todos.length
+      ? "今天想把哪些事做好？"
+      : remaining === 0 ? "今日计划全部完成" : `还有 ${remaining} 件事，一件一件来`;
+    $("#todayPlanList").innerHTML = todos.length
+      ? todos.map((todo) => `
+        <div class="today-plan-row ${todo.done ? "done" : ""}" data-edit-todo="${todo.id}" role="button" tabindex="0" aria-label="编辑计划 ${escapeHtml(todo.title)}">
+          <button class="today-plan-check" type="button" data-toggle-todo="${todo.id}" aria-label="${todo.done ? "恢复为待完成" : "标记为已完成"}">${icon("i-check")}</button>
+          <div class="today-plan-copy">
+            <b>${escapeHtml(todo.title)}</b>
+            <small>${todo.done ? "已完成" : "待完成"} · 点按可修改</small>
+          </div>
+          <span class="today-plan-edit">${icon("i-edit")}</span>
+        </div>`).join("")
+      : `<div class="today-plan-empty"><span>${icon("i-spark")}</span><p>还没有计划，在下面输入一件今天想完成的事。</p></div>`;
   }
 
   function homeEventMarkup(reminder) {
@@ -524,18 +584,29 @@
   function renderSchedule() {
     renderWeekDays();
     const pending = sortedPendingReminders();
+    const pendingTodos = sortedPendingTodos();
     const done = state.reminders.filter((reminder) => reminder.done)
       .slice()
       .sort((a, b) => reminderTimestamp(b) - reminderTimestamp(a));
+    const doneTodos = state.todos.filter((todo) => todo.done)
+      .slice()
+      .sort((a, b) => b.date.localeCompare(a.date) || (b.createdAt || 0) - (a.createdAt || 0));
     const current = currentScheduleTab === "upcoming" ? pending : done;
+    const currentTodos = currentScheduleTab === "upcoming" ? pendingTodos : doneTodos;
+    const pendingTotal = pending.length + pendingTodos.length;
+    const upcomingCount = pending.filter((item) => daysUntil(item.date) <= 7).length
+      + pendingTodos.filter((todo) => daysUntil(todo.date) <= 7).length;
 
-    $("#pendingTabCount").textContent = pending.length;
-    $("#scheduleSummaryTitle").textContent = pending.length
-      ? `未来 7 天有 ${pending.filter((item) => daysUntil(item.date) <= 7).length} 件要事`
+    $("#pendingTabCount").textContent = pendingTotal;
+    $("#scheduleSummaryTitle").textContent = pendingTotal
+      ? `近期有 ${upcomingCount} 件待办事务`
       : "近期没有待办事项";
     if (pending[0]) {
       const diff = Math.max(0, daysUntil(pending[0].date));
       $("#scheduleSummaryCopy").textContent = diff === 0 ? `下一件是今天 ${pending[0].time}` : `最近一件在 ${diff} 天后 · ${pending[0].title}`;
+    } else if (pendingTodos[0]) {
+      const diff = Math.max(0, daysUntil(pendingTodos[0].date));
+      $("#scheduleSummaryCopy").textContent = diff === 0 ? `今天还有 ${pendingTodos.filter((todo) => todo.date === dateKey(new Date())).length} 项计划` : `最近计划在 ${diff} 天后 · ${pendingTodos[0].title}`;
     } else {
       $("#scheduleSummaryCopy").textContent = "可以安心享受自己的时间";
     }
@@ -544,32 +615,40 @@
       button.classList.toggle("active", button.dataset.scheduleTab === currentScheduleTab);
     });
 
-    if (!current.length) {
+    if (!current.length && !currentTodos.length) {
       $("#scheduleGroups").innerHTML = emptyMarkup(
         currentScheduleTab === "upcoming" ? "i-spark" : "i-check",
         currentScheduleTab === "upcoming" ? "暂时没有待办" : "还没有完成记录",
-        currentScheduleTab === "upcoming" ? "把考试、DDL 和预约都交给小序" : "完成后点一下圆圈，就会收进这里"
+        currentScheduleTab === "upcoming" ? "可以在首页今日计划中手动记录，也可以添加考试、DDL 和预约" : "完成后点一下圆圈，就会收进这里"
       );
       return;
     }
 
     const groups = new Map();
-    current.forEach((reminder) => {
-      const diff = daysUntil(reminder.date);
-      let label = "之后";
-      if (diff < 0) label = "已过期";
-      else if (diff === 0) label = "今天";
-      else if (diff === 1) label = "明天";
-      else if (diff <= 7) label = "未来 7 天";
-      else if (diff <= 30) label = "这个月";
+    const groupLabelForDate = (date) => {
+      const diff = daysUntil(date);
+      if (diff < 0) return "已过期";
+      if (diff === 0) return "今天";
+      if (diff === 1) return "明天";
+      if (diff <= 7) return "未来 7 天";
+      if (diff <= 30) return "这个月";
+      return "之后";
+    };
+    currentTodos.forEach((todo) => {
+      const label = groupLabelForDate(todo.date);
       if (!groups.has(label)) groups.set(label, []);
-      groups.get(label).push(reminder);
+      groups.get(label).push({ kind: "todo", item: todo });
+    });
+    current.forEach((reminder) => {
+      const label = groupLabelForDate(reminder.date);
+      if (!groups.has(label)) groups.set(label, []);
+      groups.get(label).push({ kind: "reminder", item: reminder });
     });
 
-    $("#scheduleGroups").innerHTML = Array.from(groups, ([label, reminders]) => `
+    $("#scheduleGroups").innerHTML = Array.from(groups, ([label, entries]) => `
       <section class="schedule-group">
-        <div class="schedule-group-title">${label}<span>${reminders.length} 项</span></div>
-        ${reminders.map(scheduleCardMarkup).join("")}
+        <div class="schedule-group-title">${label}<span>${entries.length} 项</span></div>
+        ${entries.map((entry) => entry.kind === "todo" ? todoScheduleCardMarkup(entry.item) : scheduleCardMarkup(entry.item)).join("")}
       </section>
     `).join("");
   }
@@ -578,7 +657,10 @@
     const today = startOfDay();
     const mondayOffset = today.getDay() === 0 ? -6 : 1 - today.getDay();
     const monday = addDays(today, mondayOffset);
-    const eventDates = new Set(state.reminders.filter((reminder) => !reminder.done).map((reminder) => reminder.date));
+    const eventDates = new Set([
+      ...state.reminders.filter((reminder) => !reminder.done).map((reminder) => reminder.date),
+      ...state.todos.filter((todo) => !todo.done).map((todo) => todo.date)
+    ]);
     $("#weekDays").innerHTML = Array.from({ length: 7 }, (_, index) => {
       const day = addDays(monday, index);
       const isToday = dateKey(day) === dateKey(today);
@@ -607,6 +689,27 @@
           </div>
         </div>
         <button class="schedule-check" type="button" data-complete-reminder="${reminder.id}" aria-label="${reminder.done ? "恢复为待完成" : "标记为已完成"}">${icon("i-check")}</button>
+      </article>`;
+  }
+
+  function todoScheduleCardMarkup(todo) {
+    const date = parseDateKey(todo.date);
+    const diff = daysUntil(todo.date);
+    const countdown = todo.done
+      ? "已完成"
+      : diff < 0 ? "已过期" : diff === 0 ? "就是今天" : diff === 1 ? "明天" : `还有 ${diff} 天`;
+    return `
+      <article class="schedule-card todo-schedule-card ${todo.done ? "done" : ""}" data-edit-todo="${todo.id}" role="button" tabindex="0" aria-label="编辑计划 ${escapeHtml(todo.title)}">
+        <div class="schedule-time"><b>计划</b><small>${date.getMonth() + 1}/${date.getDate()} ${weekdayLabel(date)}</small></div>
+        <div class="schedule-main">
+          <h3>${escapeHtml(todo.title)}</h3>
+          <p>${icon("i-edit")}手动待办 · 点按可修改或删除</p>
+          <div class="schedule-tags">
+            <span>今日计划</span>
+            <span class="${!todo.done && diff <= 1 ? "urgent" : ""}">${countdown}</span>
+          </div>
+        </div>
+        <button class="schedule-check" type="button" data-toggle-todo="${todo.id}" aria-label="${todo.done ? "恢复为待完成" : "标记为已完成"}">${icon("i-check")}</button>
       </article>`;
   }
 
@@ -667,7 +770,8 @@
     if (!select) return;
     const active = state.focus.active;
     const pendingTitles = sortedPendingReminders().map((reminder) => reminder.title);
-    const choices = ["自由专注", ...pendingTitles];
+    const todoTitles = sortedPendingTodos().map((todo) => todo.title);
+    const choices = ["自由专注", ...new Set([...todoTitles, ...pendingTitles])];
     const desired = active?.label || selectedFocusTask || "自由专注";
     if (!choices.includes(desired)) choices.push(desired);
     select.innerHTML = choices.map((choice) => `<option value="${escapeHtml(choice)}">${escapeHtml(choice)}</option>`).join("");
@@ -941,7 +1045,7 @@
   }
 
   function updateNavBadge() {
-    const count = state.reminders.filter((reminder) => !reminder.done).length;
+    const count = pendingAgendaCount();
     const badge = $("#navBadge");
     badge.textContent = count;
     badge.style.display = count ? "grid" : "none";
@@ -1179,6 +1283,78 @@
     renderAll();
     closeLayer("reminder");
     showToast(`已删除待办「${reminder.title}」`);
+  }
+
+  function addTodayPlanTodo(title) {
+    const cleanTitle = String(title || "").trim();
+    if (!cleanTitle) {
+      showToast("先写下今天想完成的一件事", "error");
+      return;
+    }
+    state.todos.push({
+      id: uid("todo"),
+      title: cleanTitle,
+      date: dateKey(new Date()),
+      done: false,
+      createdAt: Date.now()
+    });
+    saveState();
+    renderAll();
+    showToast(`已加入今日计划：${cleanTitle}`);
+  }
+
+  function openTodoEdit(id) {
+    const todo = state.todos.find((item) => item.id === id);
+    if (!todo) return;
+    editingTodoId = todo.id;
+    $("#todoTitleInput").value = todo.title;
+    $("#todoDateInput").value = todo.date;
+    openLayer("todo");
+    setTimeout(() => $("#todoTitleInput").focus(), 360);
+  }
+
+  function saveTodoEdit() {
+    const todo = state.todos.find((item) => item.id === editingTodoId);
+    if (!todo) return;
+    const title = $("#todoTitleInput").value.trim();
+    const date = $("#todoDateInput").value;
+    if (!title) {
+      showToast("计划内容不能为空", "error");
+      $("#todoTitleInput").focus();
+      return;
+    }
+    if (!date) {
+      showToast("请选择计划安排的日期", "error");
+      return;
+    }
+    todo.title = title;
+    todo.date = date;
+    editingTodoId = null;
+    saveState();
+    renderAll();
+    closeLayer("todo");
+    showToast(`计划已更新为「${title}」`);
+  }
+
+  function deleteEditingTodo() {
+    const todo = state.todos.find((item) => item.id === editingTodoId);
+    if (!todo) return;
+    if (!window.confirm(`确定删除计划「${todo.title}」吗？`)) return;
+    state.todos = state.todos.filter((item) => item.id !== editingTodoId);
+    editingTodoId = null;
+    saveState();
+    renderAll();
+    closeLayer("todo");
+    showToast(`已删除计划「${todo.title}」`);
+  }
+
+  function toggleTodoDone(id) {
+    const todo = state.todos.find((item) => item.id === id);
+    if (!todo) return;
+    todo.done = !todo.done;
+    saveState();
+    renderAll();
+    showToast(todo.done ? `已完成「${todo.title}」` : `「${todo.title}」已移回待完成`);
   }
 
   function toggleReminderDone(id) {
@@ -1729,6 +1905,7 @@
     state.budget = buildSeedState().budget;
     state.transactions = buildSeedState().transactions;
     state.reminders = buildSeedState().reminders;
+    state.todos = buildSeedState().todos;
     state.settings = buildSeedState().settings;
     state.focus = buildSeedState().focus;
     saveState();
@@ -1769,6 +1946,18 @@
       const complete = event.target.closest("[data-complete-reminder]");
       if (complete) {
         toggleReminderDone(complete.dataset.completeReminder);
+        return;
+      }
+
+      const todoToggle = event.target.closest("[data-toggle-todo]");
+      if (todoToggle) {
+        toggleTodoDone(todoToggle.dataset.toggleTodo);
+        return;
+      }
+
+      const editTodoTarget = event.target.closest("[data-edit-todo]");
+      if (editTodoTarget) {
+        openTodoEdit(editTodoTarget.dataset.editTodo);
         return;
       }
 
@@ -1874,6 +2063,21 @@
     $("#saveReminderTop").addEventListener("click", saveReminder);
     $("#saveReminderPrimary").addEventListener("click", saveReminder);
     $("#deleteReminderBtn").addEventListener("click", deleteEditingReminder);
+    $("#saveTodoTop").addEventListener("click", saveTodoEdit);
+    $("#saveTodoPrimary").addEventListener("click", saveTodoEdit);
+    $("#deleteTodoBtn").addEventListener("click", deleteEditingTodo);
+    $("#todayPlanForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const input = $("#todayPlanInput");
+      const title = input.value.trim();
+      if (!title) {
+        showToast("先写下今天想完成的一件事", "error");
+        input.focus();
+        return;
+      }
+      input.value = "";
+      addTodayPlanTodo(title);
+    });
     $("#saveOcrBtn").addEventListener("click", saveOcrTransaction);
     $("#openReportBtn").addEventListener("click", () => {
       renderReport();
@@ -1881,7 +2085,6 @@
     });
     $("#reportShareBtn").addEventListener("click", saveMonthlyReport);
 
-    $("#homeVoiceBtn").addEventListener("click", () => startVoice({ mode: "auto", from: "home" }));
     $("#inlineVoiceBtn").addEventListener("click", () => startVoice({ mode: "transaction", from: "expense" }));
     $("#menuVoiceBtn").addEventListener("click", () => startVoice({ mode: "transaction", from: "menu" }));
     $("#scheduleVoiceBtn").addEventListener("click", () => startVoice({ mode: "reminder", from: "schedule" }));
@@ -1952,7 +2155,7 @@
     $("#installBtnMobile").addEventListener("click", useInstallPrompt);
 
     document.addEventListener("keydown", (event) => {
-      if ((event.key === "Enter" || event.key === " ") && document.activeElement?.matches?.("[data-edit-reminder], [data-edit-transaction]")) {
+      if ((event.key === "Enter" || event.key === " ") && document.activeElement?.matches?.("[data-edit-todo], [data-edit-reminder], [data-edit-transaction]")) {
         event.preventDefault();
         document.activeElement.click();
         return;

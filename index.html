@@ -111,6 +111,23 @@
               </article>
             </section>
 
+            <section class="today-plan-card" aria-label="今日计划">
+              <div class="today-plan-head">
+                <div>
+                  <p class="eyebrow">今日计划</p>
+                  <h3 id="todayPlanHeadline">今天想把哪些事做好？</h3>
+                </div>
+                <span class="today-plan-progress" id="todayPlanProgress">0 / 0</span>
+              </div>
+              <div class="today-plan-track"><i id="todayPlanProgressBar" style="width:0%"></i></div>
+              <div class="today-plan-list" id="todayPlanList"></div>
+              <form class="today-plan-form" id="todayPlanForm">
+                <span><svg class="icon"><use href="#i-plus"></use></svg></span>
+                <input id="todayPlanInput" type="text" maxlength="60" autocomplete="off" placeholder="手动添加一件今天要做的事">
+                <button type="submit">添加</button>
+              </form>
+            </section>
+
             <section class="smart-entry-card" aria-label="文字与语音智能输入">
               <div class="smart-entry-head">
                 <span class="entry-mark">序</span>
@@ -142,17 +159,13 @@
                   <span class="quick-icon"><svg class="icon"><use href="#i-edit"></use></svg></span>
                   <strong>记一笔</strong><small>手动记收支</small>
                 </button>
-                <button class="quick-action green" type="button" id="homeVoiceBtn">
-                  <span class="quick-icon"><svg class="icon"><use href="#i-mic"></use></svg></span>
-                  <strong>说一句</strong><small>语音自动识别</small>
-                </button>
                 <button class="quick-action blue" type="button" id="homeScanBtn">
                   <span class="quick-icon"><svg class="icon"><use href="#i-camera"></use></svg></span>
                   <strong>拍票据</strong><small>识别金额商家</small>
                 </button>
                 <button class="quick-action amber" type="button" data-open="reminder">
                   <span class="quick-icon"><svg class="icon"><use href="#i-bell"></use></svg></span>
-                  <strong>新提醒</strong><small>别错过重要事</small>
+                  <strong>新待办</strong><small>考试、DDL、预约</small>
                 </button>
               </div>
               <button class="home-focus-card" type="button" data-go="focus">
@@ -177,13 +190,6 @@
               <div id="homeTimeline" class="home-timeline"></div>
             </section>
 
-            <section class="section-block last-block">
-              <div class="section-heading">
-                <h3>最近账单</h3>
-                <button class="text-btn" type="button" data-go="ledger">账本 <svg class="icon"><use href="#i-chevron"></use></svg></button>
-              </div>
-              <div id="homeTransactions" class="compact-list"></div>
-            </section>
           </div>
         </section>
 
@@ -611,6 +617,31 @@
         <button class="sheet-delete-btn" type="button" id="deleteReminderBtn" hidden>
           <svg class="icon"><use href="#i-trash"></use></svg><span>删除这条待办</span>
         </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- 编辑今日计划 -->
+  <div class="sheet-layer modal-layer" id="todoLayer" aria-hidden="true">
+    <div class="sheet-backdrop" data-close="todo"></div>
+    <section class="bottom-sheet todo-sheet" role="dialog" aria-modal="true" aria-labelledby="todoEditTitle">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <button class="sheet-text-btn" type="button" data-close="todo">取消</button>
+        <h3 id="todoEditTitle">编辑计划</h3>
+        <button class="sheet-text-btn strong" type="button" id="saveTodoTop">保存</button>
+      </div>
+      <div class="sheet-body todo-sheet-body">
+        <label class="big-input-field">
+          <span>要完成什么</span>
+          <input id="todoTitleInput" type="text" maxlength="60" placeholder="例如：整理论文资料 30 分钟">
+        </label>
+        <label class="mini-field todo-date-field">
+          <span>安排在哪一天</span>
+          <input id="todoDateInput" type="date">
+        </label>
+        <button class="primary-btn" type="button" id="saveTodoPrimary"><span>保存修改</span><svg class="icon"><use href="#i-check"></use></svg></button>
+        <button class="sheet-delete-btn" type="button" id="deleteTodoBtn"><svg class="icon"><use href="#i-trash"></use></svg><span>删除这条计划</span></button>
       </div>
     </section>
   </div>

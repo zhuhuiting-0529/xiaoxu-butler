@@ -551,6 +551,226 @@ button:disabled {
   color: #53816f;
 }
 
+.today-plan-card {
+  margin-top: 14px;
+  padding: 17px 15px 14px;
+  border: 1px solid #e5ddd2;
+  border-radius: 23px;
+  background: var(--card);
+  box-shadow: 0 8px 22px rgba(43, 55, 50, .045);
+}
+
+.today-plan-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.today-plan-head h3 {
+  margin: 3px 0 0;
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.today-plan-progress {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  padding: 5px 9px;
+  border-radius: 99px;
+  color: var(--green-2);
+  background: var(--green-soft);
+  font-family: "DIN Alternate", var(--font);
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.today-plan-track {
+  height: 5px;
+  margin: 12px 0 14px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: #ece8df;
+}
+
+.today-plan-track i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #7eae99, var(--green-2));
+  transition: width .3s ease;
+}
+
+.today-plan-list {
+  display: grid;
+  gap: 7px;
+}
+
+.today-plan-row {
+  display: grid;
+  grid-template-columns: 31px 1fr 28px;
+  gap: 9px;
+  align-items: center;
+  padding: 10px 9px;
+  border: 1px solid #ece6dc;
+  border-radius: 15px;
+  background: #fbf8f2;
+  cursor: pointer;
+  transition: background .15s ease, transform .15s ease;
+}
+
+.today-plan-row:active {
+  transform: scale(.985);
+}
+
+.today-plan-row.done {
+  opacity: .62;
+  background: #f5f3ee;
+}
+
+.today-plan-check {
+  display: grid;
+  width: 29px;
+  height: 29px;
+  padding: 0;
+  place-items: center;
+  border: 1.7px solid #bdc9c3;
+  border-radius: 10px;
+  color: transparent;
+  background: transparent;
+}
+
+.today-plan-check .icon {
+  width: 15px;
+}
+
+.today-plan-row.done .today-plan-check {
+  border-color: var(--green-2);
+  color: white;
+  background: var(--green-2);
+}
+
+.today-plan-copy {
+  min-width: 0;
+}
+
+.today-plan-copy b {
+  display: block;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.45;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.today-plan-row.done .today-plan-copy b {
+  text-decoration: line-through;
+}
+
+.today-plan-copy small {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.today-plan-edit {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 9px;
+  color: #89938e;
+  background: transparent;
+}
+
+.today-plan-edit .icon {
+  width: 15px;
+}
+
+.today-plan-empty {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 10px;
+  border-radius: 14px;
+  color: var(--muted);
+  background: #f7f4ee;
+  font-size: 11px;
+}
+
+.today-plan-empty span {
+  display: grid;
+  width: 29px;
+  height: 29px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 10px;
+  color: var(--green-2);
+  background: var(--green-soft);
+}
+
+.today-plan-empty .icon {
+  width: 15px;
+}
+
+.today-plan-empty p {
+  margin: 0;
+}
+
+.today-plan-form {
+  display: grid;
+  grid-template-columns: 31px 1fr auto;
+  gap: 7px;
+  align-items: center;
+  margin-top: 11px;
+  padding: 5px;
+  border: 1px solid #e7e0d6;
+  border-radius: 15px;
+  background: #f8f5ef;
+}
+
+.today-plan-form > span {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 10px;
+  color: var(--green-2);
+  background: var(--green-soft);
+}
+
+.today-plan-form > span .icon {
+  width: 15px;
+}
+
+.today-plan-form input {
+  min-width: 0;
+  padding: 7px 2px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.today-plan-form input::placeholder {
+  color: #979d99;
+}
+
+.today-plan-form button {
+  padding: 8px 11px;
+  border: 0;
+  border-radius: 10px;
+  color: white;
+  background: var(--green);
+  font-size: 11px;
+  font-weight: 750;
+}
+
 .smart-entry-card {
   position: relative;
   margin-top: 12px;
@@ -745,8 +965,8 @@ button:disabled {
 
 .quick-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
 }
 
 .quick-action {
@@ -754,7 +974,7 @@ button:disabled {
   min-width: 0;
   flex-direction: column;
   align-items: center;
-  padding: 12px 3px 10px;
+  padding: 14px 4px 12px;
   border: 0;
   border-radius: 17px;
   background: rgba(255, 253, 248, .73);
@@ -785,7 +1005,7 @@ button:disabled {
 .quick-action.amber .quick-icon { color: #a56c1c; background: var(--amber-soft); }
 
 .quick-action strong {
-  font-size: 11px;
+  font-size: 13px;
   white-space: nowrap;
 }
 
@@ -794,7 +1014,7 @@ button:disabled {
   margin-top: 2px;
   overflow: hidden;
   color: var(--muted);
-  font-size: 8px;
+  font-size: 10px;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
@@ -1727,6 +1947,7 @@ button:disabled {
 
 .schedule-card.exam::before { background: var(--coral); }
 .schedule-card.ddl::before { background: var(--amber); }
+.schedule-card.todo-schedule-card::before { background: var(--green-2); }
 
 .schedule-time {
   display: flex;
@@ -3257,6 +3478,22 @@ button:disabled {
   width: 15px;
 }
 
+.todo-sheet {
+  max-height: min(82dvh, 620px);
+}
+
+.todo-sheet-body {
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
+}
+
+.todo-date-field {
+  margin-top: 12px;
+}
+
+.todo-sheet .primary-btn {
+  margin-top: 16px;
+}
+
 /* 提醒表单 */
 .reminder-voice-suggestion {
   display: grid;
@@ -4362,6 +4599,157 @@ button:disabled {
 .toast.error .toast-icon {
   color: #ffe0d8;
   background: rgba(244, 124, 95, .25);
+}
+
+/* 阅读舒适度：将手机端高频内容整体放大，减少微小辅助字 */
+.eyebrow {
+  font-size: 12px;
+}
+
+.topbar h2 {
+  font-size: 28px;
+}
+
+.butler-brief h3 {
+  font-size: 24px;
+}
+
+.butler-brief p {
+  font-size: 13px;
+}
+
+.brief-head,
+.text-btn {
+  font-size: 13px;
+}
+
+.metric-head {
+  font-size: 12px;
+}
+
+.metric-card > strong {
+  font-size: 23px;
+}
+
+.metric-card > strong small,
+.metric-foot {
+  font-size: 10px;
+}
+
+.section-heading h3 {
+  font-size: 19px;
+}
+
+.section-heading > span {
+  font-size: 11px;
+}
+
+.smart-entry-head b {
+  font-size: 15px;
+}
+
+.smart-entry-head small,
+.multi-mode {
+  font-size: 10px;
+}
+
+.smart-entry-form input {
+  font-size: 12px;
+}
+
+.smart-entry-hints > span,
+.smart-entry-hints button {
+  font-size: 9px;
+}
+
+.home-event b,
+.compact-row b,
+.transaction-row b,
+.schedule-main h3 {
+  font-size: 14px;
+}
+
+.event-copy p,
+.compact-row small,
+.transaction-row small,
+.schedule-main p {
+  font-size: 11px;
+}
+
+.event-type,
+.schedule-tags span {
+  font-size: 9px;
+}
+
+.nav-item {
+  font-size: 11px;
+}
+
+.card-title-row h3,
+.privacy-card h3 {
+  font-size: 19px;
+}
+
+.micro-label,
+.balance-top,
+.budget-row,
+.category-copy span,
+.category-copy b,
+.category-value {
+  font-size: 11px;
+}
+
+.compact-amount,
+.transaction-amount {
+  font-size: 14px;
+}
+
+.quick-action strong {
+  font-size: 13px;
+}
+
+.quick-action small {
+  font-size: 10px;
+}
+
+.voice-capture-banner b,
+.setting-row b,
+.big-input-field input,
+.form-label span,
+.mini-field input,
+.mini-field select,
+.field-with-icon input,
+.amount-entry label {
+  font-size: 13px;
+}
+
+.voice-capture-banner small,
+.setting-row small,
+.big-input-field span,
+.mini-field span,
+.field-with-icon input::placeholder {
+  font-size: 10px;
+}
+
+.category-option,
+.type-picker button,
+.chip-row button,
+.sheet-text-btn,
+.primary-btn {
+  font-size: 12px;
+}
+
+.focus-picker-head b,
+.focus-running-task b,
+.focus-history-row b {
+  font-size: 13px;
+}
+
+.focus-picker-head small,
+.focus-running-task small,
+.focus-history-row small,
+.focus-stats small {
+  font-size: 10px;
 }
 
 @media (max-width: 920px) {
