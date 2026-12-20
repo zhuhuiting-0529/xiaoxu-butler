@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
   <meta name="theme-color" content="#f7f5ef">
   <meta name="description" content="小序私人管家：记账、月报、日程提醒、语音与图片识别。">
-  <link rel="manifest" href="manifest.webmanifest?v=7">
+  <link rel="manifest" href="manifest.webmanifest?v=8">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
   <title>小序 · 私人管家</title>
 </head>
 <body>
@@ -51,8 +51,8 @@
     <aside class="desk-note">
       <div class="desk-brand"><span class="brand-mark">序</span><span>小序 · 私人管家</span></div>
       <p class="desk-kicker">MOBILE PROTOTYPE</p>
-      <h1>把琐碎交给我，<br>你只管好好生活。</h1>
-      <p class="desk-copy">这是一份可以直接在手机上操作的交互原型。记账与提醒会真实保存在当前设备；语音和图片识别提供了可体验的完整流程。</p>
+      <h1>私人管家<br>手机版</h1>
+      <p class="desk-copy">记账、今日计划、待办提醒、文字与语音输入、票据识别流程和番茄钟。</p>
       <div class="desk-points">
         <span>01 每天轻松记</span>
         <span>02 到点有提醒</span>
@@ -123,7 +123,7 @@
               <div class="today-plan-list" id="todayPlanList"></div>
               <form class="today-plan-form" id="todayPlanForm">
                 <span><svg class="icon"><use href="#i-plus"></use></svg></span>
-                <input id="todayPlanInput" type="text" maxlength="60" autocomplete="off" placeholder="手动添加一件今天要做的事">
+                <input id="todayPlanInput" type="text" maxlength="60" autocomplete="off" placeholder="添加今日待办">
                 <button type="submit">添加</button>
               </form>
             </section>
@@ -133,7 +133,7 @@
                 <span class="entry-mark">序</span>
                 <div>
                   <b>直接告诉小序</b>
-                  <small>打字或说话都可以，我来理解你的意思</small>
+                  <small>文字或语音，记账与添加待办</small>
                 </div>
                 <span class="multi-mode"><i></i><i></i>文字 + 语音</span>
               </div>
@@ -151,8 +151,8 @@
 
             <section class="section-block">
               <div class="section-heading">
-                <h3>快速记录</h3>
-                <span>说话、拍张照都可以</span>
+                <h3>快捷操作</h3>
+                <span>3 个入口</span>
               </div>
               <div class="quick-grid">
                 <button class="quick-action coral" type="button" data-open="expense">
@@ -173,7 +173,7 @@
                 <span class="home-focus-copy">
                   <small>番茄钟 · 专注一下</small>
                   <b id="homeFocusTitle">25:00 · 番茄专注</b>
-                  <em id="homeFocusSub">把一件事，只做 25 分钟</em>
+                  <em id="homeFocusSub">25 分钟专注</em>
                 </span>
                 <span class="home-focus-side">
                   <i id="homeFocusBadge">今日 0 个</i>
@@ -220,7 +220,7 @@
               <span class="insight-icon"><svg class="icon"><use href="#i-spark"></use></svg></span>
               <div>
                 <b>小序发现</b>
-                <p id="ledgerInsight">本月餐饮比上月少花 12%，照这个节奏，预算能剩 ¥680。</p>
+                <p id="ledgerInsight">本月暂无收支记录。</p>
               </div>
             </section>
 
@@ -275,7 +275,7 @@
           <header class="topbar">
             <div>
               <p class="eyebrow">日程与提醒</p>
-              <h2>我替你记着</h2>
+              <h2>待办与提醒</h2>
             </div>
             <button class="icon-button coral-bg" type="button" data-open="reminder" aria-label="新增提醒">
               <svg class="icon"><use href="#i-plus"></use></svg>
@@ -291,7 +291,7 @@
             <section class="schedule-summary">
               <div>
                 <span class="pulse-dot"></span>
-                <p><b id="scheduleSummaryTitle">近期没有待办事项</b><small id="scheduleSummaryCopy">可以安心享受自己的时间</small></p>
+                <p><b id="scheduleSummaryTitle">近期没有待办事项</b><small id="scheduleSummaryCopy">暂无未完成事项</small></p>
               </div>
               <span class="summary-orb"><svg class="icon"><use href="#i-spark"></use></svg></span>
             </section>
@@ -307,7 +307,7 @@
               <span class="voice-wave">
                 <i></i><i></i><i></i><i></i><i></i>
               </span>
-              <span><b>打字或说话都可以</b><small>“周五下午三点提醒我交报告”</small></span>
+              <span><b>添加待办或提醒</b><small>“周五下午三点提醒我交报告”</small></span>
               <svg class="icon"><use href="#i-chevron"></use></svg>
             </button>
           </div>
@@ -349,7 +349,7 @@
               <div class="focus-ring-inner">
                 <span class="focus-ring-label" id="focusRingLabel">FOCUS</span>
                 <strong id="focusTimeDisplay">25:00</strong>
-                <small id="focusStateDisplay">准备好了就开始</small>
+                <small id="focusStateDisplay">未开始</small>
               </div>
               <span class="focus-orbit-dot"></span>
             </div>
@@ -361,7 +361,7 @@
 
           <section class="focus-task-picker">
             <div class="focus-picker-head">
-              <div><small>选择本轮目标</small><b>只选一件事，其余先放一边</b></div>
+              <div><small>本轮任务</small><b>选择要专注的待办</b></div>
               <svg class="icon"><use href="#i-edit"></use></svg>
             </div>
             <select id="focusTaskSelect" aria-label="选择本轮专注目标">
@@ -393,7 +393,7 @@
           <section class="focus-history-section">
             <div class="section-heading">
               <h3>最近完成</h3>
-              <span>每一次专注都算数</span>
+              <span>最近记录</span>
             </div>
             <div id="focusHistory" class="focus-history"></div>
           </section>
@@ -423,7 +423,7 @@
               <span class="privacy-icon"><svg class="icon"><use href="#i-shield"></use></svg></span>
               <div>
                 <p class="micro-label">隐私与安全</p>
-                <h3>你的数据，只属于你</h3>
+                <h3>数据默认本地保存</h3>
                 <p>账目与日程默认保存在这台设备，不会用于广告画像。你可以随时导出或清空。</p>
               </div>
             </section>
@@ -474,7 +474,7 @@
                 <svg class="icon chevron"><use href="#i-chevron"></use></svg>
               </button>
             </section>
-            <p class="version-note">小序 Xiaoxu · Prototype 0.1<br>认真生活，也认真照顾你的每一件小事。</p>
+            <p class="version-note">小序 Xiaoxu · Prototype 0.1</p>
           </div>
         </section>
       </main>
@@ -507,7 +507,7 @@
     <section class="bottom-sheet add-menu-sheet" role="dialog" aria-modal="true" aria-label="快捷记录">
       <div class="sheet-handle"></div>
       <div class="add-menu-head">
-        <div><p class="eyebrow">想记点什么？</p><h3>小序来帮你</h3></div>
+        <div><p class="eyebrow">快捷记录</p><h3>选择记录类型</h3></div>
         <button class="round-close" type="button" data-close="addMenu" aria-label="关闭"><svg class="icon"><use href="#i-close"></use></svg></button>
       </div>
       <div class="add-menu-grid">
@@ -613,7 +613,7 @@
             <input id="reminderNoteInput" type="text" maxlength="80" placeholder="补充材料、地点或其他说明">
           </div>
         </div>
-        <button class="primary-btn" type="button" id="saveReminderPrimary"><span>交给小序记住</span><svg class="icon"><use href="#i-check"></use></svg></button>
+        <button class="primary-btn" type="button" id="saveReminderPrimary"><span>保存待办</span><svg class="icon"><use href="#i-check"></use></svg></button>
         <button class="sheet-delete-btn" type="button" id="deleteReminderBtn" hidden>
           <svg class="icon"><use href="#i-trash"></use></svg><span>删除这条待办</span>
         </button>
@@ -667,7 +667,7 @@
             </div>
             <span class="scan-line"></span>
           </div>
-          <h3>拍下小票，剩下的交给我</h3>
+          <h3>上传票据图片</h3>
           <p>自动提取商家、金额、日期和消费品类，保存前都可以修改。</p>
           <div class="scan-actions">
             <button class="primary-btn" type="button" id="chooseImageBtn"><span><svg class="icon"><use href="#i-camera"></use></svg>拍照或从相册选</span></button>
@@ -726,7 +726,7 @@
       <h3 id="voiceHeadline">试着说一句话</h3>
       <p id="voiceTranscript">例如：“午餐花了 28 元”或“周五下午三点提醒我交报告”</p>
       <form class="voice-type-form" id="voiceTypeForm">
-        <input id="voiceTypeInput" type="text" maxlength="80" autocomplete="off" placeholder="也可以直接在这里打字…" aria-label="输入文字给小序">
+        <input id="voiceTypeInput" type="text" maxlength="80" autocomplete="off" placeholder="输入文字" aria-label="输入文字给小序">
         <button type="submit" aria-label="发送文字"><svg class="icon"><use href="#i-chevron"></use></svg></button>
       </form>
       <div class="voice-examples">
@@ -755,7 +755,7 @@
       <div class="report-body">
         <section class="report-cover">
           <p>2026.12 · MONTHLY NOTE</p>
-          <h2>这个月，你把钱<br>花在了想要的生活上。</h2>
+          <h2>本月收支概览</h2>
           <div class="report-total"><span>本月净结余</span><strong id="reportBalance">¥0.00</strong></div>
           <div class="report-cover-orb o1"></div><div class="report-cover-orb o2"></div>
         </section>
@@ -771,9 +771,9 @@
           <div class="report-cats" id="reportCategories"></div>
         </section>
         <section class="report-section report-insight">
-          <div class="report-section-title"><span>03</span><h3>小序想对你说</h3></div>
-          <blockquote id="reportQuote">“餐饮支出比上月少了 12%，学习投入多了 18%。你没有刻意节省，只是把钱放到了更在意的地方。”</blockquote>
-          <div class="report-tip"><svg class="icon"><use href="#i-spark"></use></svg><p><b>下月小建议</b><span id="reportTip">把娱乐预算设为 ¥600，月底更从容。</span></p></div>
+          <div class="report-section-title"><span>03</span><h3>支出摘要</h3></div>
+          <blockquote id="reportQuote">本月暂无支出记录。</blockquote>
+          <div class="report-tip"><svg class="icon"><use href="#i-spark"></use></svg><p><b>预算摘要</b><span id="reportTip">暂无预算数据。</span></p></div>
         </section>
         <button class="primary-btn report-save" type="button" id="reportShareBtn"><span>保存这份月度总结</span><svg class="icon"><use href="#i-download"></use></svg></button>
         <p class="report-footnote">总结由你的本地账单生成，仅保存在此设备。</p>
@@ -783,6 +783,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-icon"><svg class="icon"><use href="#i-check"></use></svg></span><span id="toastText">已保存</span></div>
 
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>

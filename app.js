@@ -322,25 +322,24 @@
       const when = diff === 0 ? `今天 ${next.time}` : `${diff} 天后`;
       $("#homeNextHint").textContent = `最近：${when}`;
       $("#briefTitle").textContent = diff <= 1
-        ? `明天有件要事，小序已经替你排好提醒。`
-        : `今天很从容，只有一件事需要你上心。`;
-      $("#briefCopy").textContent = diff <= 1
-        ? `「${next.title}」将在${diff === 0 ? "今天" : "明天"} ${next.time} 到来，提前准备会更安心。`
-        : `距离「${next.title}」还有 ${diff} 天，建议先完成资料整理。`;
+        ? diff === 0 ? "今天有 1 项重要事务。" : "明天有 1 项重要事务。"
+        : `最近一项事务在 ${diff} 天后。`;
+      $("#briefCopy").textContent = `「${next.title}」· ${next.date.slice(5)} ${next.time}`;
     } else if (todayTodoCount) {
       $("#homeNextHint").textContent = `今日计划：${todayTodoCount} 项`;
-      $("#briefTitle").textContent = "今天没有紧急期限，按你的计划慢慢推进。";
-      $("#briefCopy").textContent = `还有 ${todayTodoCount} 件今日计划没有完成，做完一件就勾掉一件。`;
+      $("#briefTitle").textContent = `今天还有 ${todayTodoCount} 项计划未完成。`;
+      const firstTodo = state.todos.find((todo) => !todo.done && todo.date === dateKey(now));
+      $("#briefCopy").textContent = firstTodo ? `下一项：${firstTodo.title}` : "暂无未完成计划。";
     } else {
       $("#homeNextHint").textContent = "目前无待办";
-      $("#briefTitle").textContent = "今天还没有安排。";
-      $("#briefCopy").textContent = "可以从添加一件今日计划开始，或者随手记下一笔收支。";
+      $("#briefTitle").textContent = "今天暂无待办。";
+      $("#briefCopy").textContent = "今日计划和提醒均为空。";
     }
 
     const upcoming = pending.slice(0, 3);
     $("#homeTimeline").innerHTML = upcoming.length
       ? upcoming.map((reminder) => homeEventMarkup(reminder)).join("")
-      : emptyMarkup("i-check", "今天没有待办", "有新安排时，随时告诉我");
+      : emptyMarkup("i-check", "暂无待办", "没有未完成的提醒");
 
   }
 
@@ -357,19 +356,19 @@
     $("#todayPlanProgress").textContent = `${completed} / ${todos.length}`;
     $("#todayPlanProgressBar").style.width = `${progress}%`;
     $("#todayPlanHeadline").textContent = !todos.length
-      ? "今天想把哪些事做好？"
-      : remaining === 0 ? "今日计划全部完成" : `还有 ${remaining} 件事，一件一件来`;
+      ? "暂无计划"
+      : remaining === 0 ? "全部已完成" : `还有 ${remaining} 项未完成`;
     $("#todayPlanList").innerHTML = todos.length
       ? todos.map((todo) => `
         <div class="today-plan-row ${todo.done ? "done" : ""}" data-edit-todo="${todo.id}" role="button" tabindex="0" aria-label="编辑计划 ${escapeHtml(todo.title)}">
           <button class="today-plan-check" type="button" data-toggle-todo="${todo.id}" aria-label="${todo.done ? "恢复为待完成" : "标记为已完成"}">${icon("i-check")}</button>
           <div class="today-plan-copy">
             <b>${escapeHtml(todo.title)}</b>
-            <small>${todo.done ? "已完成" : "待完成"} · 点按可修改</small>
+            <small>${todo.done ? "已完成" : "待完成"}</small>
           </div>
           <span class="today-plan-edit">${icon("i-edit")}</span>
         </div>`).join("")
-      : `<div class="today-plan-empty"><span>${icon("i-spark")}</span><p>还没有计划，在下面输入一件今天想完成的事。</p></div>`;
+      : `<div class="today-plan-empty"><span>${icon("i-spark")}</span><p>暂无计划</p></div>`;
   }
 
   function homeEventMarkup(reminder) {
@@ -422,10 +421,10 @@
     $("#ledgerIncome").textContent = formatMoney(summary.income);
     $("#ledgerExpense").textContent = formatMoney(summary.expense);
     $("#ledgerInsight").textContent = !summary.txs.length
-      ? "本月还没有收支记录。记下第一笔后，小序会在这里整理预算和消费趋势。"
+      ? "本月暂无收支记录。"
       : summary.expense <= state.budget
-      ? `本月预算还剩 ${formatCompactMoney(budgetRemaining)}。餐饮与学习类支出清晰，照这个节奏月底会很从容。`
-      : `本月已超出预算 ${formatCompactMoney(Math.abs(budgetRemaining))}，接下来可以优先留意餐饮与购物支出。`;
+      ? `本月预算剩余 ${formatCompactMoney(budgetRemaining)}。`
+      : `本月超出预算 ${formatCompactMoney(Math.abs(budgetRemaining))}。`;
 
     $("#budgetRemaining").textContent = `${budgetRemaining >= 0 ? "" : "-"}${formatCompactMoney(Math.abs(budgetRemaining))}`;
     $("#budgetSpent").textContent = formatCompactMoney(budgetSpent);
@@ -550,7 +549,7 @@
       const diff = Math.max(0, daysUntil(pendingTodos[0].date));
       $("#scheduleSummaryCopy").textContent = diff === 0 ? `今天还有 ${pendingTodos.filter((todo) => todo.date === dateKey(new Date())).length} 项计划` : `最近计划在 ${diff} 天后 · ${pendingTodos[0].title}`;
     } else {
-      $("#scheduleSummaryCopy").textContent = "可以安心享受自己的时间";
+      $("#scheduleSummaryCopy").textContent = "暂无未完成事项";
     }
 
     $$("[data-schedule-tab]").forEach((button) => {
@@ -561,7 +560,7 @@
       $("#scheduleGroups").innerHTML = emptyMarkup(
         currentScheduleTab === "upcoming" ? "i-spark" : "i-check",
         currentScheduleTab === "upcoming" ? "暂时没有待办" : "还没有完成记录",
-        currentScheduleTab === "upcoming" ? "可以在首页今日计划中手动记录，也可以添加考试、DDL 和预约" : "完成后点一下圆圈，就会收进这里"
+        currentScheduleTab === "upcoming" ? "可在首页添加今日计划或提醒" : "暂无已完成记录"
       );
       return;
     }
@@ -728,8 +727,8 @@
     const isRunning = Boolean(active?.running);
     const isPaused = Boolean(active && !active.running);
     const stateText = isRunning
-      ? mode === "focus" ? "正在专注，保持当下" : "放松一下，不必赶路"
-      : isPaused ? "已暂停，随时继续" : "准备好了就开始";
+      ? mode === "focus" ? "专注中" : "休息中"
+      : isPaused ? "已暂停" : "未开始";
     const statusText = isRunning
       ? mode === "focus" ? "正在专注" : mode === "short" ? "正在小憩" : "正在长休"
       : isPaused ? "计时已暂停" : meta.status;
@@ -768,13 +767,13 @@
     $("#homeFocusBadge").textContent = `今日 ${todayCount} 个`;
     if (active?.running) {
       $("#homeFocusTitle").textContent = `${formatFocusTime(focusRemainingSeconds(active.mode))} · ${FOCUS_MODES[active.mode].label}中`;
-      $("#homeFocusSub").textContent = `${active.label || "自由专注"} · 点一下查看`;
+      $("#homeFocusSub").textContent = `${active.label || "自由专注"} · 点击查看`;
     } else if (active) {
       $("#homeFocusTitle").textContent = `${formatFocusTime(focusRemainingSeconds(active.mode))} · 已暂停`;
       $("#homeFocusSub").textContent = `${active.label || "自由专注"} · 回来继续`;
     } else {
       $("#homeFocusTitle").textContent = `25:00 · 番茄专注`;
-      $("#homeFocusSub").textContent = "把一件事，只做 25 分钟";
+      $("#homeFocusSub").textContent = "25 分钟专注";
     }
   }
 
@@ -816,7 +815,7 @@
             <strong>${Math.round(Number(session.duration) || 0)} 分钟</strong>
           </div>`;
       }).join("")
-      : emptyMarkup("i-timer", "还没有专注记录", "开始一轮 25 分钟番茄钟吧");
+      : emptyMarkup("i-timer", "暂无专注记录", "完成番茄钟后会显示在这里");
   }
 
   function primeFocusAudio() {
@@ -1152,7 +1151,7 @@
     resetReminderForm(existing || options);
     $("#reminderTitle").textContent = existing ? "编辑待办" : "新提醒";
     $("#deleteReminderBtn").hidden = !existing;
-    $("#saveReminderPrimary span").textContent = existing ? "保存修改" : "交给小序记住";
+    $("#saveReminderPrimary span").textContent = existing ? "保存修改" : "保存待办";
     openLayer("reminder");
     setTimeout(() => $("#reminderTitleInput").focus(), 360);
   }
@@ -1230,7 +1229,7 @@
   function addTodayPlanTodo(title) {
     const cleanTitle = String(title || "").trim();
     if (!cleanTitle) {
-      showToast("先写下今天想完成的一件事", "error");
+      showToast("请输入待办内容", "error");
       return;
     }
     state.todos.push({
@@ -1363,7 +1362,7 @@
         if (text) {
           voiceHasResult = true;
           $("#voiceTranscript").textContent = `“${text}”`;
-          $("#voiceHeadline").textContent = isFinal ? "听清楚了，我这样理解" : "我正认真听着…";
+          $("#voiceHeadline").textContent = isFinal ? "识别结果" : "正在识别…";
           $("#voiceStatusText").textContent = isFinal ? "识别完成" : "正在识别";
           if (isFinal) handleVoiceResult(text);
         }
@@ -1550,7 +1549,7 @@
       || voiceContext.from === "schedule"
       || (autoMode && looksLikeReminder(text));
     pendingVoiceIntent = isReminder ? parseReminderIntent(text) : parseTransactionIntent(text);
-    $("#voiceHeadline").textContent = "我理解了，先这样记";
+    $("#voiceHeadline").textContent = "识别结果，请确认";
     $("#voiceStatusText").textContent = "识别完成";
     $("#voiceOrb").classList.remove("listening");
     $("#voiceTranscript").innerHTML = isReminder
@@ -1722,14 +1721,15 @@
 
     const top = cats[0];
     if (top) {
-      $("#reportQuote").textContent = `“${top.category}是这个月的支出重心，共 ${formatCompactMoney(top.amount)}。记账不是为了苛责自己，而是让每一笔花费都更接近你想要的生活。”`;
+      const topPct = Math.round((top.amount / totalExpense) * 100);
+      $("#reportQuote").textContent = `本月支出最多的是「${top.category}」，共 ${formatCompactMoney(top.amount)}，占总支出的 ${topPct}%。`;
       const budgetPct = Math.round((summary.expense / state.budget) * 100);
       $("#reportTip").textContent = budgetPct <= 100
-        ? `下月继续保持这个节奏，预计可结余 ${formatCompactMoney(Math.max(0, summary.income - summary.expense))}。`
-        : `下月可以先为「${top.category}」设定单独限额，会比月底临时控制更轻松。`;
+        ? `当前预算使用 ${budgetPct}%，剩余 ${formatCompactMoney(Math.max(0, state.budget - summary.expense))}。`
+        : `当前预算使用 ${budgetPct}%，已超出 ${formatCompactMoney(Math.max(0, summary.expense - state.budget))}。`;
     } else {
-      $("#reportQuote").textContent = "“这个月还没有收支记录。从第一笔开始，小序会陪你慢慢看清钱花去了哪里。”";
-      $("#reportTip").textContent = "记下第一笔收支后，这里会生成专属的月度建议。";
+      $("#reportQuote").textContent = "本月暂无支出记录。";
+      $("#reportTip").textContent = "暂无预算摘要。";
     }
   }
 
@@ -2018,7 +2018,7 @@
       const input = $("#todayPlanInput");
       const title = input.value.trim();
       if (!title) {
-        showToast("先写下今天想完成的一件事", "error");
+        showToast("请输入待办内容", "error");
         input.focus();
         return;
       }

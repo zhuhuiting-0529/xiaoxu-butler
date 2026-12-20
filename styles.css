@@ -4603,91 +4603,99 @@ button:disabled {
 
 /* 阅读舒适度：将手机端高频内容整体放大，减少微小辅助字 */
 .eyebrow {
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .topbar h2 {
-  font-size: 28px;
+  font-size: 31px;
 }
 
 .butler-brief h3 {
-  font-size: 24px;
+  font-size: 27px;
 }
 
 .butler-brief p {
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .brief-head,
 .text-btn {
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .metric-head {
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .metric-card > strong {
-  font-size: 23px;
+  font-size: 26px;
 }
 
 .metric-card > strong small,
 .metric-foot {
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .section-heading h3 {
-  font-size: 19px;
+  font-size: 21px;
 }
 
 .section-heading > span {
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .smart-entry-head b {
-  font-size: 15px;
+  font-size: 17px;
 }
 
 .smart-entry-head small,
 .multi-mode {
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .smart-entry-form input {
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .smart-entry-hints > span,
 .smart-entry-hints button {
-  font-size: 9px;
+  font-size: 10px;
 }
 
 .home-event b,
-.compact-row b,
-.transaction-row b,
 .schedule-main h3 {
-  font-size: 14px;
+  font-size: 16px;
+}
+
+.compact-row b,
+.transaction-row b {
+  font-size: 15px;
 }
 
 .event-copy p,
 .compact-row small,
 .transaction-row small,
 .schedule-main p {
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .event-type,
 .schedule-tags span {
-  font-size: 9px;
+  font-size: 10px;
 }
 
 .nav-item {
-  font-size: 11px;
+  font-size: 12px;
+}
+
+.nav-item .icon {
+  width: 22px;
+  height: 22px;
 }
 
 .card-title-row h3,
 .privacy-card h3 {
-  font-size: 19px;
+  font-size: 20px;
 }
 
 .micro-label,
@@ -4696,20 +4704,20 @@ button:disabled {
 .category-copy span,
 .category-copy b,
 .category-value {
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .compact-amount,
 .transaction-amount {
-  font-size: 14px;
+  font-size: 15px;
 }
 
 .quick-action strong {
-  font-size: 13px;
+  font-size: 15px;
 }
 
 .quick-action small {
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .voice-capture-banner b,
@@ -4720,7 +4728,7 @@ button:disabled {
 .mini-field select,
 .field-with-icon input,
 .amount-entry label {
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .voice-capture-banner small,
@@ -4728,7 +4736,7 @@ button:disabled {
 .big-input-field span,
 .mini-field span,
 .field-with-icon input::placeholder {
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .category-option,
@@ -4736,20 +4744,68 @@ button:disabled {
 .chip-row button,
 .sheet-text-btn,
 .primary-btn {
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .focus-picker-head b,
 .focus-running-task b,
 .focus-history-row b {
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .focus-picker-head small,
 .focus-running-task small,
 .focus-history-row small,
 .focus-stats small {
-  font-size: 10px;
+  font-size: 11px;
+}
+
+.today-plan-head h3 {
+  font-size: 21px;
+}
+
+.today-plan-progress {
+  font-size: 13px;
+}
+
+.today-plan-copy b {
+  font-size: 15px;
+}
+
+.today-plan-copy small,
+.today-plan-empty {
+  font-size: 11px;
+}
+
+.today-plan-form input {
+  font-size: 14px;
+}
+
+.today-plan-form button {
+  font-size: 13px;
+}
+
+.home-focus-copy b {
+  font-size: 14px;
+}
+
+.home-focus-copy small,
+.home-focus-copy em {
+  font-size: 11px;
+}
+
+.sheet-head h3 {
+  font-size: 20px;
+}
+
+.form-label span {
+  font-size: 14px;
+}
+
+.category-option,
+.type-picker button,
+.chip-row button {
+  font-size: 13px;
 }
 
 @media (max-width: 920px) {
@@ -4796,7 +4852,7 @@ button:disabled {
   }
 
   .metric-card > strong {
-    font-size: 18px;
+    font-size: 22px;
   }
 
   .quick-grid {
@@ -4804,11 +4860,11 @@ button:disabled {
   }
 
   .quick-action strong {
-    font-size: 10px;
+    font-size: 13px;
   }
 
   .butler-brief h3 {
-    font-size: 20px;
+    font-size: 23px;
   }
 }
 
