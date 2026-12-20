@@ -908,6 +908,13 @@ button:disabled {
   border: 1px solid rgba(228, 223, 213, .83);
   border-radius: 18px;
   background: rgba(255, 253, 248, .76);
+  cursor: pointer;
+  transition: transform .15s ease, border-color .15s ease;
+}
+
+.home-event:active {
+  border-color: #ddd2c6;
+  transform: scale(.985);
 }
 
 .event-date-tile {
@@ -1029,6 +1036,12 @@ button:disabled {
   gap: 11px;
   align-items: center;
   padding: 12px 13px;
+  cursor: pointer;
+  transition: background .15s ease;
+}
+
+.compact-row:hover {
+  background: rgba(243, 239, 231, .7);
 }
 
 .compact-row + .compact-row {
@@ -1449,7 +1462,12 @@ button:disabled {
   gap: 11px;
   align-items: center;
   padding: 12px 13px;
+  cursor: pointer;
   transition: transform .15s ease;
+}
+
+.transaction-row:hover {
+  background: #faf7f0;
 }
 
 .transaction-row + .transaction-row {
@@ -1686,6 +1704,14 @@ button:disabled {
 
 .schedule-card + .schedule-card {
   margin-top: 8px;
+}
+
+.schedule-card {
+  cursor: pointer;
+}
+
+.schedule-card:hover {
+  border-color: #ddd4c8;
 }
 
 .schedule-card::before {
@@ -3209,6 +3235,26 @@ button:disabled {
 
 .primary-btn .icon {
   width: 16px;
+}
+
+.sheet-delete-btn {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 11px;
+  padding: 11px 14px;
+  border: 1px solid #efd0c9;
+  border-radius: 15px;
+  color: #b54f45;
+  background: #fff6f3;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.sheet-delete-btn .icon {
+  width: 15px;
 }
 
 /* 提醒表单 */

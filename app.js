@@ -40,6 +40,8 @@
   let selectedFocusMode = "focus";
   let selectedFocusTask = "自由专注";
   let focusTickHandle = null;
+  let editingTransactionId = null;
+  let editingReminderId = null;
   let expenseType = "expense";
   let selectedCategory = "餐饮";
   let reminderType = "考试";
@@ -377,7 +379,7 @@
     const typeSlug = reminder.type === "DDL" ? "is-ddl" : diff <= 1 ? "is-urgent" : "";
     const countdown = diff === 0 ? "今天" : diff === 1 ? "明天" : diff === 2 ? "后天" : `还有 ${diff} 天`;
     return `
-      <article class="home-event ${typeSlug}">
+      <article class="home-event ${typeSlug}" data-edit-reminder="${reminder.id}" role="button" tabindex="0" aria-label="编辑提醒 ${escapeHtml(reminder.title)}">
         <div class="event-date-tile"><b>${date.getDate()}</b><small>${weekdayLabel(date)}</small></div>
         <div class="event-copy">
           <b>${escapeHtml(reminder.title)}</b>
@@ -391,7 +393,7 @@
     const meta = CATEGORY_META[tx.category] || CATEGORY_META["其他"];
     const sign = tx.type === "income" ? "+" : "-";
     return `
-      <div class="compact-row">
+      <div class="compact-row" data-edit-transaction="${tx.id}" role="button" tabindex="0" aria-label="编辑账单 ${escapeHtml(tx.note || tx.category)}">
         <span class="tx-icon ${meta.cls}">${icon(meta.icon)}</span>
         <div><b>${escapeHtml(tx.note || tx.category)}</b><small>${escapeHtml(tx.category)} · ${relativeDayLabel(tx.date)}</small></div>
         <span class="compact-amount ${tx.type}">${sign}${formatMoney(tx.amount)}</span>
@@ -512,7 +514,7 @@
     const meta = CATEGORY_META[tx.category] || CATEGORY_META["其他"];
     const sign = tx.type === "income" ? "+" : "-";
     return `
-      <div class="transaction-row">
+      <div class="transaction-row" data-edit-transaction="${tx.id}" role="button" tabindex="0" aria-label="编辑账单 ${escapeHtml(tx.note || tx.category)}">
         <span class="tx-icon ${meta.cls}">${icon(meta.icon)}</span>
         <div><b>${escapeHtml(tx.note || tx.category)}</b><small>${escapeHtml(tx.category)} · ${escapeHtml(tx.account || "其他账户")}</small></div>
         <span class="transaction-amount ${tx.type}">${sign}${formatMoney(tx.amount)}</span>
@@ -593,7 +595,7 @@
       ? "已完成"
       : diff < 0 ? "已过期" : diff === 0 ? "就是今天" : diff === 1 ? "明天" : `还有 ${diff} 天`;
     return `
-      <article class="schedule-card ${typeSlug} ${reminder.done ? "done" : ""}">
+      <article class="schedule-card ${typeSlug} ${reminder.done ? "done" : ""}" data-edit-reminder="${reminder.id}" role="button" tabindex="0" aria-label="编辑提醒 ${escapeHtml(reminder.title)}">
         <div class="schedule-time"><b>${escapeHtml(reminder.time)}</b><small>${date.getMonth() + 1}/${date.getDate()} ${weekdayLabel(date)}</small></div>
         <div class="schedule-main">
           <h3>${escapeHtml(reminder.title)}</h3>
@@ -999,7 +1001,13 @@
 
   function openExpense(options = {}) {
     closeAddMenu();
-    resetExpenseForm(options);
+    const existing = options.editId
+      ? state.transactions.find((transaction) => transaction.id === options.editId)
+      : null;
+    editingTransactionId = existing?.id || null;
+    resetExpenseForm(existing || options);
+    $("#deleteTransactionBtn").hidden = !existing;
+    $("#saveTransactionPrimary span").textContent = existing ? "保存修改" : "保存这笔记录";
     openLayer("expense");
     setTimeout(() => $("#transactionAmount").focus(), 360);
   }
@@ -1008,7 +1016,9 @@
     $$("[data-tx-type]").forEach((button) => {
       button.classList.toggle("active", button.dataset.txType === expenseType);
     });
-    $("#expenseTitle").textContent = expenseType === "income" ? "记一笔收入" : "记一笔支出";
+    $("#expenseTitle").textContent = editingTransactionId
+      ? expenseType === "income" ? "编辑这笔收入" : "编辑这笔支出"
+      : expenseType === "income" ? "记一笔收入" : "记一笔支出";
   }
 
   function renderCategoryPicker() {
@@ -1035,20 +1045,41 @@
       showToast("请选择这笔记录的日期", "error");
       return;
     }
-    state.transactions.push({
-      id: uid("tx"),
+    const existing = editingTransactionId
+      ? state.transactions.find((transaction) => transaction.id === editingTransactionId)
+      : null;
+    const transaction = {
+      id: existing?.id || uid("tx"),
       type: expenseType,
       amount: Math.round(amount * 100) / 100,
       category: selectedCategory,
       note: note || selectedCategory,
       date,
       account: $("#transactionAccount").value,
-      createdAt: Date.now()
-    });
+      createdAt: existing?.createdAt || Date.now()
+    };
+    if (existing) Object.assign(existing, transaction);
+    else state.transactions.push(transaction);
     saveState();
     renderAll();
     closeLayer("expense");
-    showToast(`${expenseType === "income" ? "收入" : "支出"} ${formatMoney(amount)} 已记好`);
+    editingTransactionId = null;
+    showToast(existing
+      ? `已更新这笔${expenseType === "income" ? "收入" : "支出"}为 ${formatMoney(amount)}`
+      : `${expenseType === "income" ? "收入" : "支出"} ${formatMoney(amount)} 已记好`);
+  }
+
+  function deleteEditingTransaction() {
+    const transaction = state.transactions.find((item) => item.id === editingTransactionId);
+    if (!transaction) return;
+    const label = transaction.note || transaction.category;
+    if (!window.confirm(`确定删除「${label}」这笔记录吗？删除后预算和月报会同步更新。`)) return;
+    state.transactions = state.transactions.filter((item) => item.id !== editingTransactionId);
+    editingTransactionId = null;
+    saveState();
+    renderAll();
+    closeLayer("expense");
+    showToast(`已删除「${label}」这笔记录`);
   }
 
   function resetReminderForm(options = {}) {
@@ -1068,7 +1099,14 @@
 
   function openReminder(options = {}) {
     closeAddMenu();
-    resetReminderForm(options);
+    const existing = options.editId
+      ? state.reminders.find((reminder) => reminder.id === options.editId)
+      : null;
+    editingReminderId = existing?.id || null;
+    resetReminderForm(existing || options);
+    $("#reminderTitle").textContent = existing ? "编辑待办" : "新提醒";
+    $("#deleteReminderBtn").hidden = !existing;
+    $("#saveReminderPrimary span").textContent = existing ? "保存修改" : "交给小序记住";
     openLayer("reminder");
     setTimeout(() => $("#reminderTitleInput").focus(), 360);
   }
@@ -1099,28 +1137,48 @@
       return;
     }
     const timestamp = new Date(parseDateKey(date).setHours(...time.split(":").map(Number), 0, 0)).getTime();
-    if (timestamp < Date.now()) {
+    const existing = editingReminderId
+      ? state.reminders.find((reminder) => reminder.id === editingReminderId)
+      : null;
+    if (!existing && timestamp < Date.now()) {
       showToast("这个时间已经过去了，请选择稍后的时间", "error");
       return;
     }
-    const newReminder = {
-      id: uid("rem"),
+    const changedSchedule = !existing || existing.date !== date || existing.time !== time || Number(existing.offset) !== Number(reminderOffset);
+    const reminder = {
+      id: existing?.id || uid("rem"),
       title,
       type: reminderType,
       date,
       time,
       offset: reminderOffset,
       note: $("#reminderNoteInput").value.trim(),
-      done: false,
-      notified: false,
-      createdAt: Date.now()
+      done: existing?.done || false,
+      notified: changedSchedule ? timestamp < Date.now() : Boolean(existing?.notified),
+      createdAt: existing?.createdAt || Date.now()
     };
-    state.reminders.push(newReminder);
+    if (existing) Object.assign(existing, reminder);
+    else state.reminders.push(reminder);
     saveState();
     renderAll();
     closeLayer("reminder");
-    showToast(`已记住「${title}」，会提前 ${formatOffset(reminderOffset)}提醒你`);
+    editingReminderId = null;
+    showToast(existing
+      ? `已更新待办「${title}」`
+      : `已记住「${title}」，会提前 ${formatOffset(reminderOffset)}提醒你`);
     scheduleNotificationCheck();
+  }
+
+  function deleteEditingReminder() {
+    const reminder = state.reminders.find((item) => item.id === editingReminderId);
+    if (!reminder) return;
+    if (!window.confirm(`确定删除待办「${reminder.title}」吗？删除后无法恢复。`)) return;
+    state.reminders = state.reminders.filter((item) => item.id !== editingReminderId);
+    editingReminderId = null;
+    saveState();
+    renderAll();
+    closeLayer("reminder");
+    showToast(`已删除待办「${reminder.title}」`);
   }
 
   function toggleReminderDone(id) {
@@ -1714,6 +1772,18 @@
         return;
       }
 
+      const editReminderTarget = event.target.closest("[data-edit-reminder]");
+      if (editReminderTarget) {
+        openReminder({ editId: editReminderTarget.dataset.editReminder });
+        return;
+      }
+
+      const editTransactionTarget = event.target.closest("[data-edit-transaction]");
+      if (editTransactionTarget) {
+        openExpense({ editId: editTransactionTarget.dataset.editTransaction });
+        return;
+      }
+
       const scheduleTab = event.target.closest("[data-schedule-tab]");
       if (scheduleTab) {
         currentScheduleTab = scheduleTab.dataset.scheduleTab;
@@ -1800,8 +1870,10 @@
 
     $("#saveTransactionBtn").addEventListener("click", saveTransaction);
     $("#saveTransactionPrimary").addEventListener("click", saveTransaction);
+    $("#deleteTransactionBtn").addEventListener("click", deleteEditingTransaction);
     $("#saveReminderTop").addEventListener("click", saveReminder);
     $("#saveReminderPrimary").addEventListener("click", saveReminder);
+    $("#deleteReminderBtn").addEventListener("click", deleteEditingReminder);
     $("#saveOcrBtn").addEventListener("click", saveOcrTransaction);
     $("#openReportBtn").addEventListener("click", () => {
       renderReport();
@@ -1880,6 +1952,11 @@
     $("#installBtnMobile").addEventListener("click", useInstallPrompt);
 
     document.addEventListener("keydown", (event) => {
+      if ((event.key === "Enter" || event.key === " ") && document.activeElement?.matches?.("[data-edit-reminder], [data-edit-transaction]")) {
+        event.preventDefault();
+        document.activeElement.click();
+        return;
+      }
       if (event.code === "Space"
         && $("#screen-focus").classList.contains("active")
         && !["INPUT", "SELECT", "BUTTON", "TEXTAREA"].includes(document.activeElement?.tagName)) {

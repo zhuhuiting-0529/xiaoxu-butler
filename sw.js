@@ -1,4 +1,4 @@
-const CACHE = "xiaoxu-v3";
+const CACHE = "xiaoxu-v4";
 const ASSETS = [
   "./",
   "./index.html",
