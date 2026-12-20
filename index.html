@@ -81,8 +81,8 @@
                 <span>小序今日简报</span>
                 <span class="live-dot">实时</span>
               </div>
-              <h3 id="briefTitle">今天很从容，只有一件事需要你上心。</h3>
-              <p id="briefCopy">距离「传播学论文初稿」还有 2 天，建议今晚完成资料整理。</p>
+              <h3 id="briefTitle">小序正在整理你的今天。</h3>
+              <p id="briefCopy">记下一笔收支或添加今日计划，我会帮你照看。</p>
               <button class="text-btn light" type="button" data-go="schedule">查看今日安排 <svg class="icon"><use href="#i-chevron"></use></svg></button>
             </section>
 
@@ -92,9 +92,9 @@
                   <span>本月结余</span>
                   <span class="metric-icon"><svg class="icon"><use href="#i-wallet"></use></svg></span>
                 </div>
-                <strong id="homeBalance">¥ 3,628.00</strong>
+                <strong id="homeBalance">¥ 0.00</strong>
                 <div class="metric-foot">
-                  <span class="trend-up">比上月多存 ¥486</span>
+                  <span class="trend-up">开始记录本月收支</span>
                   <svg class="icon"><use href="#i-chevron"></use></svg>
                 </div>
               </article>
@@ -103,9 +103,9 @@
                   <span>待办事务</span>
                   <span class="metric-icon"><svg class="icon"><use href="#i-bell"></use></svg></span>
                 </div>
-                <strong><span id="homePendingCount">3</span><small> 件</small></strong>
+                <strong><span id="homePendingCount">0</span><small> 件</small></strong>
                 <div class="metric-foot">
-                  <span id="homeNextHint">最近：2 天后</span>
+                  <span id="homeNextHint">目前无待办</span>
                   <svg class="icon"><use href="#i-chevron"></use></svg>
                 </div>
               </article>
@@ -209,10 +209,10 @@
                 <span>本月结余</span>
                 <span class="balance-month-chip" id="ledgerMonthChip">2026.12</span>
               </div>
-              <strong id="ledgerBalance">¥3,628.00</strong>
+              <strong id="ledgerBalance">¥0.00</strong>
               <div class="balance-split">
-                <div><span>收入</span><b id="ledgerIncome">¥8,400.00</b></div>
-                <div><span>支出</span><b id="ledgerExpense">¥4,772.00</b></div>
+                <div><span>收入</span><b id="ledgerIncome">¥0.00</b></div>
+                <div><span>支出</span><b id="ledgerExpense">¥0.00</b></div>
               </div>
             </section>
 
@@ -228,14 +228,14 @@
               <div class="card-title-row">
                 <div>
                   <p class="micro-label">本月预算</p>
-                  <h3>还剩 <span id="budgetRemaining">¥1,228</span></h3>
+                  <h3>还剩 <span id="budgetRemaining">¥6,000</span></h3>
                 </div>
                 <div class="ring-chart" id="budgetRing" style="--p:62%">
                   <div><b>62%</b><small>已使用</small></div>
                 </div>
               </div>
               <div class="budget-row">
-                <span>已用 <b id="budgetSpent">¥2,772</b></span>
+                <span>已用 <b id="budgetSpent">¥0</b></span>
                 <span>预算 <b id="budgetTotal">¥4,000</b></span>
               </div>
               <div class="progress-track"><i id="budgetProgress" style="width:62%"></i></div>
@@ -245,7 +245,7 @@
               <div class="card-title-row">
                 <div>
                   <p class="micro-label">近 7 天支出</p>
-                  <h3 id="weekTotal">¥705.50</h3>
+                  <h3 id="weekTotal">¥0.00</h3>
                 </div>
                 <span class="subtle-chip" id="weekCompare">较上周 -8%</span>
               </div>
@@ -291,7 +291,7 @@
             <section class="schedule-summary">
               <div>
                 <span class="pulse-dot"></span>
-                <p><b id="scheduleSummaryTitle">未来 7 天有 3 件要事</b><small id="scheduleSummaryCopy">最近一件在 2 天后</small></p>
+                <p><b id="scheduleSummaryTitle">近期没有待办事项</b><small id="scheduleSummaryCopy">可以安心享受自己的时间</small></p>
               </div>
               <span class="summary-orb"><svg class="icon"><use href="#i-spark"></use></svg></span>
             </section>
@@ -456,7 +456,7 @@
               </button>
               <button class="setting-row danger" type="button" id="resetRow">
                 <span class="setting-icon red"><svg class="icon"><use href="#i-trash"></use></svg></span>
-                <span><b>恢复演示数据</b><small>清除本机修改并重新开始</small></span>
+                <span><b>清空全部数据</b><small>删除本机账目、计划、提醒与专注记录</small></span>
                 <svg class="icon chevron"><use href="#i-chevron"></use></svg>
               </button>
             </section>
@@ -756,14 +756,14 @@
         <section class="report-cover">
           <p>2026.12 · MONTHLY NOTE</p>
           <h2>这个月，你把钱<br>花在了想要的生活上。</h2>
-          <div class="report-total"><span>本月净结余</span><strong id="reportBalance">¥3,628.00</strong></div>
+          <div class="report-total"><span>本月净结余</span><strong id="reportBalance">¥0.00</strong></div>
           <div class="report-cover-orb o1"></div><div class="report-cover-orb o2"></div>
         </section>
         <section class="report-section">
           <div class="report-section-title"><span>01</span><h3>收支一览</h3></div>
           <div class="report-numbers">
-            <div><span>收入</span><b id="reportIncome">¥8,400</b><small>固定收入占 100%</small></div>
-            <div><span>支出</span><b id="reportExpense">¥4,772</b><small id="reportCompare">较上月 +6.3%</small></div>
+            <div><span>收入</span><b id="reportIncome">¥0</b><small>还没有收入记录</small></div>
+            <div><span>支出</span><b id="reportExpense">¥0</b><small id="reportCompare">还没有支出记录</small></div>
           </div>
         </section>
         <section class="report-section">

@@ -141,75 +141,12 @@
   }
 
   function buildSeedState() {
-    const now = new Date();
-    const tx = [
-      ["expense", 36, "餐饮", "和同事的午餐", makeMonthDate(-1), "微信支付"],
-      ["expense", 28.5, "餐饮", "下午一杯拿铁", makeMonthDate(0), "支付宝"],
-      ["expense", 16.5, "餐饮", "早餐", makeMonthDate(0), "微信支付"],
-      ["expense", 58, "餐饮", "晚餐", makeMonthDate(-1), "微信支付"],
-      ["expense", 86, "餐饮", "周末采购食材", makeMonthDate(-3), "支付宝"],
-      ["expense", 42, "餐饮", "外卖", makeMonthDate(-5), "微信支付"],
-      ["expense", 31, "餐饮", "食堂午餐", makeMonthDate(-7), "校园卡"],
-      ["expense", 82, "餐饮", "朋友早午餐", makeMonthDate(-10), "微信支付"],
-      ["expense", 8, "交通", "地铁通勤", makeMonthDate(0), "交通卡"],
-      ["expense", 62, "交通", "晚间打车", makeMonthDate(-3), "支付宝"],
-      ["expense", 95, "交通", "城际列车", makeMonthDate(-8), "12306"],
-      ["expense", 599, "购物", "换季外套", makeMonthDate(-4), "银行卡"],
-      ["expense", 480, "学习", "研究方法课程", makeMonthDate(-6), "银行卡"],
-      ["expense", 288, "娱乐", "周末音乐会", makeMonthDate(-2), "支付宝"],
-      ["expense", 2600, "居住", "本月房租", makeMonthDate(-18), "银行卡"],
-      ["expense", 158, "日常", "生活用品补货", makeMonthDate(-9), "支付宝"],
-      ["expense", 102, "日常", "手机话费", makeMonthDate(-12), "微信支付"],
-      ["income", 8400, "工资", "本月实习工资", makeMonthDate(-17), "银行卡"]
-    ].map(([type, amount, category, note, date, account], index) => ({
-      id: `seed-tx-${index + 1}`,
-      type,
-      amount,
-      category,
-      note,
-      date,
-      account,
-      createdAt: Date.now() - index * 1000
-    }));
-
-    const reminder = (title, type, daysLater, time, offset, note) => ({
-      id: uid("rem"),
-      title,
-      type,
-      date: dateKey(addDays(now, daysLater)),
-      time,
-      offset,
-      note,
-      done: false,
-      notified: false,
-      createdAt: Date.now()
-    });
-
     return {
-      version: 1,
+      version: 2,
       budget: 6000,
-      transactions: tx,
-      reminders: [
-        reminder("传播学论文初稿", "DDL", 2, "23:59", 1440, "提交至学习通，并附上查重报告"),
-        reminder("口腔科复诊", "预约", 4, "10:00", 60, "带上医保卡与既往病历"),
-        reminder("市场调研方法期末考", "考试", 7, "09:00", 1440, "第三教学楼 402，记得带学生证")
-      ],
-      todos: [
-        {
-          id: "seed-todo-1",
-          title: "整理论文资料 30 分钟",
-          date: dateKey(now),
-          done: false,
-          createdAt: Date.now() - 1000
-        },
-        {
-          id: "seed-todo-2",
-          title: "确认周末行程",
-          date: dateKey(now),
-          done: true,
-          createdAt: Date.now() - 2000
-        }
-      ],
+      transactions: [],
+      reminders: [],
+      todos: [],
       settings: {
         notificationsRequested: false
       },
@@ -220,29 +157,7 @@
           long: 15
         },
         active: null,
-        sessions: [
-          {
-            id: "seed-focus-1",
-            date: dateKey(addDays(now, -1)),
-            duration: 25,
-            label: "论文资料整理",
-            completedAt: addDays(now, -1).setHours(20, 25, 0, 0)
-          },
-          {
-            id: "seed-focus-2",
-            date: dateKey(addDays(now, -1)),
-            duration: 25,
-            label: "市场调研笔记",
-            completedAt: addDays(now, -1).setHours(15, 50, 0, 0)
-          },
-          {
-            id: "seed-focus-3",
-            date: dateKey(addDays(now, -2)),
-            duration: 25,
-            label: "课程阅读",
-            completedAt: addDays(now, -2).setHours(19, 30, 0, 0)
-          }
-        ]
+        sessions: []
       },
       createdAt: Date.now()
     };
@@ -266,6 +181,24 @@
     return parsed;
   }
 
+  function removePreloadedRecords(parsed) {
+    if (Number(parsed.version) >= 2) return false;
+    const legacyReminderSignatures = [
+      "传播学论文初稿|DDL|23:59|1440",
+      "口腔科复诊|预约|10:00|60",
+      "市场调研方法期末考|考试|09:00|1440"
+    ];
+    parsed.transactions = parsed.transactions.filter((transaction) => !String(transaction.id).startsWith("seed-tx-"));
+    parsed.todos = parsed.todos.filter((todo) => !String(todo.id).startsWith("seed-todo-"));
+    parsed.reminders = parsed.reminders.filter((reminder) => {
+      const signature = `${reminder.title}|${reminder.type}|${reminder.time}|${reminder.offset}`;
+      return !String(reminder.id).startsWith("seed-rem-") && !legacyReminderSignatures.includes(signature);
+    });
+    parsed.focus.sessions = parsed.focus.sessions.filter((session) => !String(session.id).startsWith("seed-focus-"));
+    parsed.version = 2;
+    return true;
+  }
+
   function loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -278,7 +211,11 @@
       if (!parsed || !Array.isArray(parsed.transactions) || !Array.isArray(parsed.reminders)) {
         throw new Error("invalid saved state");
       }
-      return normalizeState(parsed);
+      const normalized = normalizeState(parsed);
+      if (removePreloadedRecords(normalized)) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
+      }
+      return normalized;
     } catch (error) {
       const seed = buildSeedState();
       try {
@@ -373,6 +310,9 @@
     const totalPending = pendingAgendaCount();
 
     $("#homeBalance").textContent = formatMoney(summary.balance);
+    $(".money-card .trend-up").textContent = summary.txs.length
+      ? `本月已记 ${summary.txs.length} 笔`
+      : "开始记录本月收支";
     $("#homePendingCount").textContent = totalPending;
     $("#navBadge").textContent = totalPending;
     $("#navBadge").style.display = totalPending ? "grid" : "none";
@@ -393,8 +333,8 @@
       $("#briefCopy").textContent = `还有 ${todayTodoCount} 件今日计划没有完成，做完一件就勾掉一件。`;
     } else {
       $("#homeNextHint").textContent = "目前无待办";
-      $("#briefTitle").textContent = "今天的安排都完成了，好好休息。";
-      $("#briefCopy").textContent = "小序会继续替你留意接下来的事务，也可以随手添加一件今日计划。";
+      $("#briefTitle").textContent = "今天还没有安排。";
+      $("#briefCopy").textContent = "可以从添加一件今日计划开始，或者随手记下一笔收支。";
     }
 
     const upcoming = pending.slice(0, 3);
@@ -481,7 +421,9 @@
     $("#ledgerBalance").textContent = formatMoney(summary.balance);
     $("#ledgerIncome").textContent = formatMoney(summary.income);
     $("#ledgerExpense").textContent = formatMoney(summary.expense);
-    $("#ledgerInsight").textContent = summary.expense <= state.budget
+    $("#ledgerInsight").textContent = !summary.txs.length
+      ? "本月还没有收支记录。记下第一笔后，小序会在这里整理预算和消费趋势。"
+      : summary.expense <= state.budget
       ? `本月预算还剩 ${formatCompactMoney(budgetRemaining)}。餐饮与学习类支出清晰，照这个节奏月底会很从容。`
       : `本月已超出预算 ${formatCompactMoney(Math.abs(budgetRemaining))}，接下来可以优先留意餐饮与购物支出。`;
 
@@ -1785,6 +1727,9 @@
       $("#reportTip").textContent = budgetPct <= 100
         ? `下月继续保持这个节奏，预计可结余 ${formatCompactMoney(Math.max(0, summary.income - summary.expense))}。`
         : `下月可以先为「${top.category}」设定单独限额，会比月底临时控制更轻松。`;
+    } else {
+      $("#reportQuote").textContent = "“这个月还没有收支记录。从第一笔开始，小序会陪你慢慢看清钱花去了哪里。”";
+      $("#reportTip").textContent = "记下第一笔收支后，这里会生成专属的月度建议。";
     }
   }
 
@@ -1900,17 +1845,19 @@
     installPromptEvent = null;
   }
 
-  function resetDemoData() {
-    if (!window.confirm("将清除当前设备上的所有记账与提醒，并恢复演示数据。确定继续吗？")) return;
-    state.budget = buildSeedState().budget;
-    state.transactions = buildSeedState().transactions;
-    state.reminders = buildSeedState().reminders;
-    state.todos = buildSeedState().todos;
-    state.settings = buildSeedState().settings;
-    state.focus = buildSeedState().focus;
+  function clearAllData() {
+    if (!window.confirm("将清空这台设备上的全部账目、今日计划、待办提醒与专注记录，且无法恢复。确定继续吗？")) return;
+    const emptyState = buildSeedState();
+    state.version = emptyState.version;
+    state.budget = emptyState.budget;
+    state.transactions = [];
+    state.reminders = [];
+    state.todos = [];
+    state.settings = emptyState.settings;
+    state.focus = emptyState.focus;
     saveState();
     renderAll();
-    showToast("已恢复为演示数据");
+    showToast("已清空本机全部数据");
   }
 
   function bindEvents() {
@@ -2150,7 +2097,7 @@
     $("#settingsVoice").addEventListener("click", () => startVoice({ mode: "auto", from: "smart" }));
     $("#notificationRow").addEventListener("click", toggleNotifications);
     $("#exportRow").addEventListener("click", exportData);
-    $("#resetRow").addEventListener("click", resetDemoData);
+    $("#resetRow").addEventListener("click", clearAllData);
     $("#installBtnDesktop").addEventListener("click", useInstallPrompt);
     $("#installBtnMobile").addEventListener("click", useInstallPrompt);
 
