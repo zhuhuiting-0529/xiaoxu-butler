@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
   <meta name="theme-color" content="#f7f5ef">
   <meta name="description" content="小序私人管家：记账、月报、日程提醒、语音与图片识别。">
-  <link rel="manifest" href="manifest.webmanifest?v=8">
+  <link rel="manifest" href="manifest.webmanifest?v=9">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=9">
   <title>小序 · 私人管家</title>
 </head>
 <body>
@@ -182,6 +182,19 @@
               </button>
             </section>
 
+            <section class="daily-read-card" id="dailyReadCard" role="button" tabindex="0" aria-label="打开今日阅读">
+              <div class="daily-read-top">
+                <span class="daily-read-label"><svg class="icon"><use href="#i-book"></use></svg>每日一读</span>
+                <span class="daily-read-category" id="dailyReadCategory">心理学</span>
+              </div>
+              <h3 id="dailyReadTitle">今日内容加载中</h3>
+              <p id="dailyReadExcerpt"></p>
+              <div class="daily-read-foot">
+                <span id="dailyReadSource">每日知识摘编</span>
+                <span>阅读全文 <svg class="icon"><use href="#i-chevron"></use></svg></span>
+              </div>
+            </section>
+
             <section class="section-block">
               <div class="section-heading">
                 <h3>接下来</h3>
@@ -294,6 +307,17 @@
                 <p><b id="scheduleSummaryTitle">近期没有待办事项</b><small id="scheduleSummaryCopy">暂无未完成事项</small></p>
               </div>
               <span class="summary-orb"><svg class="icon"><use href="#i-spark"></use></svg></span>
+            </section>
+
+            <section class="routine-panel">
+              <div class="routine-panel-head">
+                <div>
+                  <p class="eyebrow">周期计划</p>
+                  <h3>按时间窗提醒的待定事项</h3>
+                </div>
+                <button id="addRoutineBtn" type="button"><svg class="icon"><use href="#i-plus"></use></svg>新建</button>
+              </div>
+              <div id="routineList" class="routine-list"></div>
             </section>
 
             <div class="segmented" id="scheduleTabs">
@@ -646,6 +670,87 @@
     </section>
   </div>
 
+  <!-- 新建/编辑周期计划 -->
+  <div class="sheet-layer modal-layer" id="routineLayer" aria-hidden="true">
+    <div class="sheet-backdrop" data-close="routine"></div>
+    <section class="bottom-sheet full-sheet routine-sheet" role="dialog" aria-modal="true" aria-labelledby="routineFormTitle">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <button class="sheet-text-btn" type="button" data-close="routine">取消</button>
+        <h3 id="routineFormTitle">新建周期计划</h3>
+        <button class="sheet-text-btn strong" type="button" id="saveRoutineTop">保存</button>
+      </div>
+      <div class="sheet-body">
+        <label class="big-input-field">
+          <span>事项名称</span>
+          <input id="routineTitleInput" type="text" maxlength="40" placeholder="例如：刷酸">
+        </label>
+        <div class="form-row two">
+          <label class="mini-field"><span>总次数</span><input id="routineTotalInput" type="number" inputmode="numeric" min="1" max="99" value="5"></label>
+          <label class="mini-field"><span>已完成次数</span><input id="routineCompletedInput" type="number" inputmode="numeric" min="0" max="99" value="0"></label>
+        </div>
+        <label class="mini-field routine-last-date">
+          <span>最近一次日期</span>
+          <input id="routineLastDateInput" type="date">
+        </label>
+        <div class="form-row two">
+          <label class="mini-field"><span>最短间隔（周）</span><input id="routineMinWeeksInput" type="number" inputmode="decimal" min="0.1" step="0.5" value="2"></label>
+          <label class="mini-field"><span>最长间隔（周）</span><input id="routineMaxWeeksInput" type="number" inputmode="decimal" min="0.1" step="0.5" value="3"></label>
+        </div>
+        <label class="mini-field routine-lead-field">
+          <span>提前几天发送预约提醒</span>
+          <input id="routineLeadDaysInput" type="number" inputmode="numeric" min="0" max="60" value="7">
+        </label>
+        <label class="big-input-field routine-note-field">
+          <span>备注</span>
+          <input id="routineNoteInput" type="text" maxlength="100" placeholder="地点、项目或其他说明">
+        </label>
+        <button class="primary-btn" type="button" id="saveRoutinePrimary"><span>保存周期计划</span><svg class="icon"><use href="#i-check"></use></svg></button>
+        <button class="sheet-delete-btn" type="button" id="deleteRoutineBtn" hidden><svg class="icon"><use href="#i-trash"></use></svg><span>删除这条周期计划</span></button>
+      </div>
+    </section>
+  </div>
+
+  <!-- 记录一次周期事项 -->
+  <div class="sheet-layer modal-layer" id="routineLogLayer" aria-hidden="true">
+    <div class="sheet-backdrop" data-close="routineLog"></div>
+    <section class="bottom-sheet routine-log-sheet" role="dialog" aria-modal="true" aria-labelledby="routineLogTitle">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <button class="sheet-text-btn" type="button" data-close="routineLog">取消</button>
+        <h3 id="routineLogTitle">记录本次日期</h3>
+        <button class="sheet-text-btn strong" type="button" id="saveRoutineLogTop">保存</button>
+      </div>
+      <div class="sheet-body">
+        <p class="routine-log-summary" id="routineLogSummary"></p>
+        <label class="mini-field routine-log-date">
+          <span>本次实际日期</span>
+          <input id="routineLogDateInput" type="date">
+        </label>
+        <button class="primary-btn" type="button" id="saveRoutineLogPrimary"><span>完成本次并计算下次日期</span><svg class="icon"><use href="#i-check"></use></svg></button>
+      </div>
+    </section>
+  </div>
+
+  <!-- 每日阅读 -->
+  <div class="sheet-layer modal-layer" id="dailyReadLayer" aria-hidden="true">
+    <div class="sheet-backdrop" data-close="dailyRead"></div>
+    <section class="bottom-sheet daily-read-sheet" role="dialog" aria-modal="true" aria-labelledby="dailyModalTitle">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <span class="sheet-text-btn placeholder"> </span>
+        <h3>每日一读</h3>
+        <button class="round-close" type="button" data-close="dailyRead" aria-label="关闭"><svg class="icon"><use href="#i-close"></use></svg></button>
+      </div>
+      <div class="sheet-body daily-read-body">
+        <span class="daily-modal-category" id="dailyModalCategory">心理学</span>
+        <h2 id="dailyModalTitle">标题</h2>
+        <p id="dailyModalBody"></p>
+        <div class="daily-modal-source" id="dailyModalSource"></div>
+      </div>
+    </section>
+  </div>
+
   <!-- 图片识别 -->
   <div class="sheet-layer modal-layer scan-layer" id="scanLayer" aria-hidden="true">
     <div class="sheet-backdrop" data-close="scan"></div>
@@ -783,6 +888,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-icon"><svg class="icon"><use href="#i-check"></use></svg></span><span id="toastText">已保存</span></div>
 
-  <script src="app.js?v=8"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>

@@ -33,6 +33,116 @@
     short: { label: "小憩", ringLabel: "BREAK", status: "准备小憩" },
     long: { label: "长休", ringLabel: "REST", status: "准备长休" }
   };
+  const DAILY_LIBRARY = [
+    {
+      category: "心理学",
+      title: "注意力会疲劳，也会恢复",
+      body: "持续专注于任务会消耗定向注意，让人更容易分心、烦躁或拖延。卡普兰的注意力恢复理论认为，接触有吸引力但不要求持续控制的自然环境，例如看树、散步或观察远处的天空，可以给定向注意留出恢复空间。有效的不一定是“更长休息”，也可以是一段真正不处理信息的短时间。",
+      source: "根据 Kaplan 注意力恢复理论整理"
+    },
+    {
+      category: "人文",
+      title: "城市为什么需要公共空间",
+      body: "公共空间的价值不只在面积，更在于它让不同背景的人能够低门槛地相遇。街道、广场、公园和图书馆既提供通行，也提供观察、停留和偶然交流的机会。简·雅各布斯曾强调，城市的安全感来自持续的日常活动和彼此可见的街道生活。",
+      source: "城市研究知识摘编 · 简·雅各布斯《美国大城市的死与生》"
+    },
+    {
+      category: "美文",
+      title: "陶渊明笔下的“见”",
+      body: "“采菊东篱下，悠然见南山。”这句诗的关键在“见”。它不是刻意抬头寻找，而是在采菊的日常动作中，南山自然进入视野。诗人的悠闲并非什么都不做，而是人与当下活动之间没有割裂。短短一个“见”字，让景物、动作和心境落在同一个瞬间。",
+      source: "陶渊明《饮酒·其五》赏析"
+    },
+    {
+      category: "心理学",
+      title: "给情绪命名，强度可能下降",
+      body: "当人把模糊的不适准确说成“失望”“担心”或“被忽视”时，大脑会从单纯的情绪反应转向对感受的辨认。研究发现，这种“情绪标签化”有助于降低部分情绪反应强度。重点不是急着评价情绪是否合理，而是先尽可能准确地描述它。",
+      source: "心理学知识摘编 · 情绪标签化研究"
+    },
+    {
+      category: "人文",
+      title: "翻译不只是替换词语",
+      body: "两种语言中看似对应的词，往往携带不同的生活经验和价值背景。翻译既要保留原文的信息，也要重建它在另一种语言中的语气、节奏和语境。因此，好的翻译不是逐字搬运，而是在“准确”和“可读”之间做持续判断。",
+      source: "语言学与翻译研究知识摘编"
+    },
+    {
+      category: "美文",
+      title: "《记承天寺夜游》的留白",
+      body: "苏轼写月夜，只用“庭下如积水空明”数语，便让月色具有了体积。庭中的竹柏影被比作水草，现实的影子转化为水下的景象。文章短，却不急于说明全部感受；恰恰是那些没有说尽的空白，让读者得以走进那个安静的夜晚。",
+      source: "苏轼《记承天寺夜游》赏析"
+    },
+    {
+      category: "心理学",
+      title: "未完成的事为什么总被想起",
+      body: "蔡格尼克效应描述了人们对未完成任务的记忆往往强于已完成任务。尚未结束的事情会保持一定的心理张力，更容易反复进入意识。可以利用这一点：把大任务留下一个明确的下一步，比只写“完成报告”更容易重新开始。",
+      source: "心理学知识摘编 · 蔡格尼克效应"
+    },
+    {
+      category: "人文",
+      title: "博物馆展签也是作品的一部分",
+      body: "一件展品不会自动说明自己。展签通过年代、材料、出土地和用途，为观众建立理解框架；展览顺序和灯光也在改变我们看见什么。策展并非把物品摆出来这么简单，而是在不同解释之间做出选择。",
+      source: "博物馆学知识摘编"
+    },
+    {
+      category: "美文",
+      title: "湖为什么能成为思想的尺度",
+      body: "《瓦尔登湖》写的并不只是隐居生活，更是人如何重新测量自己的需要。湖水有清楚的四季、深度和边界，使抽象的生活选择变得可以观察。当环境足够简单，人反而更容易分辨哪些活动真正需要，哪些只是习惯性的占有。",
+      source: "亨利·戴维·梭罗《瓦尔登湖》主题赏析"
+    },
+    {
+      category: "心理学",
+      title: "先行动，再等待动力",
+      body: "行为激活的基本观点是：情绪低落时，人常等待“有动力”再行动，但行动本身也会反过来改变情绪。把目标缩小到十分钟、整理桌面或走出门，能够增加获得反馈的机会。重点不是强迫自己积极，而是恢复行动与结果之间的联系。",
+      source: "心理学知识摘编 · 行为激活"
+    },
+    {
+      category: "人文",
+      title: "纸币出现之前，信任已经存在",
+      body: "货币并非只是印出来的纸。它依赖共同承认的规则、可兑现的承诺和稳定的交易习惯。从称量金属到记账、票据再到纸币，货币形态不断变化，但核心始终是：人们相信别人会接受它，并相信它能在未来换取商品。",
+      source: "经济史知识摘编"
+    },
+    {
+      category: "美文",
+      title: "《秋夜》开头为什么重复",
+      body: "鲁迅写“一株是枣树，还有一株也是枣树”，表面重复，实际改变了观看速度。读者先看见一株，随后才被迫看见另一株，院中的单调和空旷因此变得可感。重复并不总是啰嗦，它也可能是一种精确的节奏。",
+      source: "鲁迅《秋夜》语言赏析"
+    },
+    {
+      category: "心理学",
+      title: "睡前反刍为何让大脑更清醒",
+      body: "反刍是对同一问题反复思考，却很少产生新结论。夜间环境安静、外部任务减少，未解决的问题更容易占据注意，身体也会维持较高唤醒水平。把担心写成清单、区分“现在能做的下一步”和“暂时无解的问题”，有助于减少无目标的循环。",
+      source: "心理学知识摘编 · 反刍与睡眠"
+    },
+    {
+      category: "人文",
+      title: "丝绸之路不是一条固定的路",
+      body: "“丝绸之路”是一组不断变化的贸易与交流网络。商旅会根据战争、气候、政权和市场需求选择不同路线，货物也常由多段接力运输。除了丝绸，技术、宗教、音乐、作物和疾病都沿着这些网络流动。",
+      source: "世界史知识摘编"
+    },
+    {
+      category: "美文",
+      title: "王维如何写出“空”",
+      body: "《鹿柴》中，“空山不见人，但闻人语响”。人语没有破坏空山，反而让空旷被听见；随后夕阳进入深林，光线落在青苔上。诗人不直接解释寂静，而是用声音和短暂的光线让读者感到空间的存在。",
+      source: "王维《鹿柴》赏析"
+    },
+    {
+      category: "心理学",
+      title: "自主感为什么能维持动力",
+      body: "自我决定理论认为，自主、胜任和关系是持续内在动机的重要条件。自主不等于没有规则，而是个体能够理解目标，并在方法或节奏上拥有一定选择。被控制的任务容易只维持到外部奖惩结束；能体现个人选择的任务更可能被长期坚持。",
+      source: "心理学知识摘编 · 自我决定理论"
+    },
+    {
+      category: "人文",
+      title: "经典为什么值得反复阅读",
+      body: "经典并不是因为所有人都同意它，而是因为它能持续提供可讨论的问题。不同年龄、经验和知识背景的人，会从同一文本里看到不同结构。反复阅读的价值不在于找到唯一答案，而在于发现自己第一次阅读时忽略了什么。",
+      source: "文学教育知识摘编"
+    },
+    {
+      category: "美文",
+      title: "《蒹葭》中的距离感",
+      body: "“所谓伊人，在水一方。”诗中的追求始终隔着水、芦苇和道路。目标似乎可以抵达，却总在移动。正是这种反复靠近却没有真正到达的过程，构成了诗的节奏。它写的不只是爱情，也可以是人对理想状态持续向往的经验。",
+      source: "《诗经·秦风·蒹葭》赏析"
+    }
+  ];
   const FOCUS_RING_CIRCUMFERENCE = 2 * Math.PI * 108;
 
   const state = loadState();
@@ -43,6 +153,8 @@
   let editingTransactionId = null;
   let editingReminderId = null;
   let editingTodoId = null;
+  let editingRoutineId = null;
+  let loggingRoutineId = null;
   let expenseType = "expense";
   let selectedCategory = "餐饮";
   let reminderType = "考试";
@@ -142,11 +254,12 @@
 
   function buildSeedState() {
     return {
-      version: 2,
+      version: 3,
       budget: 6000,
       transactions: [],
       reminders: [],
       todos: [],
+      routines: [],
       settings: {
         notificationsRequested: false
       },
@@ -178,6 +291,7 @@
     if (!Object.prototype.hasOwnProperty.call(parsed.focus, "active")) parsed.focus.active = null;
     if (!parsed.settings) parsed.settings = { notificationsRequested: false };
     if (!Array.isArray(parsed.todos)) parsed.todos = [];
+    if (!Array.isArray(parsed.routines)) parsed.routines = [];
     return parsed;
   }
 
@@ -199,6 +313,27 @@
     return true;
   }
 
+  function addRequestedRoutine(parsed) {
+    if (Number(parsed.version) >= 3) return false;
+    if (!parsed.routines.some((routine) => routine.title === "刷酸")) {
+      parsed.routines.push({
+        id: "user-plan-shuasuan",
+        title: "刷酸",
+        totalCount: 5,
+        completedCount: 1,
+        lastCompletedDate: "2026-12-16",
+        minIntervalDays: 14,
+        maxIntervalDays: 21,
+        reminderLeadDays: 7,
+        note: "共约 5 次，每次间隔约 2–3 周；完成本次后按实际日期顺延。",
+        notifiedKey: null,
+        createdAt: Date.now()
+      });
+    }
+    parsed.version = 3;
+    return true;
+  }
+
   function loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -212,7 +347,9 @@
         throw new Error("invalid saved state");
       }
       const normalized = normalizeState(parsed);
-      if (removePreloadedRecords(normalized)) {
+      const removedPreloaded = removePreloadedRecords(normalized);
+      const addedRoutine = addRequestedRoutine(normalized);
+      if (removedPreloaded || addedRoutine) {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
       }
       return normalized;
@@ -276,7 +413,8 @@
   }
 
   function pendingAgendaCount() {
-    return sortedPendingReminders().length + sortedPendingTodos().length;
+    const pendingRoutines = state.routines.filter((routine) => Number(routine.completedCount) < Number(routine.totalCount)).length;
+    return sortedPendingReminders().length + sortedPendingTodos().length + pendingRoutines;
   }
 
   function reminderTimestamp(reminder) {
@@ -295,6 +433,8 @@
     renderTodayPlan();
     renderLedger();
     renderSchedule();
+    renderRoutines();
+    renderDailyRead();
     renderProfileState();
     renderFocus();
     updateNavBadge();
@@ -308,6 +448,7 @@
     const next = pending[0];
     const todayTodoCount = state.todos.filter((todo) => !todo.done && todo.date === dateKey(now)).length;
     const totalPending = pendingAgendaCount();
+    const routineAlert = activeRoutineAlerts()[0];
 
     $("#homeBalance").textContent = formatMoney(summary.balance);
     $(".money-card .trend-up").textContent = summary.txs.length
@@ -317,7 +458,25 @@
     $("#navBadge").textContent = totalPending;
     $("#navBadge").style.display = totalPending ? "grid" : "none";
 
-    if (next) {
+    if (routineAlert) {
+      const { routine, status } = routineAlert;
+      const nextCount = Number(routine.completedCount) + 1;
+      const startText = formatMonthDay(dateKey(status.nextStart));
+      const endText = formatMonthDay(dateKey(status.nextEnd));
+      $("#homeNextHint").textContent = status.stage === "booking"
+        ? `周期提醒：${formatMonthDay(dateKey(status.remindDate))}`
+        : status.stage === "window" ? "周期计划进行中" : "周期计划已超时";
+      $("#briefTitle").textContent = status.stage === "booking"
+        ? `${routine.title}：预约提醒（${nextCount}/${routine.totalCount}）`
+        : status.stage === "window"
+          ? `${routine.title}：进入建议时间窗`
+          : `${routine.title}：已超过建议日期`;
+      $("#briefCopy").textContent = status.stage === "overdue"
+        ? `第 ${nextCount} 次建议日期为 ${endText}。`
+        : status.stage === "window"
+          ? `第 ${nextCount} 次建议在 ${endText} 前完成。`
+          : `第 ${nextCount} 次建议在 ${startText}—${endText} 完成。`;
+    } else if (next) {
       const diff = Math.max(0, daysUntil(next.date));
       const when = diff === 0 ? `今天 ${next.time}` : `${diff} 天后`;
       $("#homeNextHint").textContent = `最近：${when}`;
@@ -369,6 +528,118 @@
           <span class="today-plan-edit">${icon("i-edit")}</span>
         </div>`).join("")
       : `<div class="today-plan-empty"><span>${icon("i-spark")}</span><p>暂无计划</p></div>`;
+  }
+
+  function formatMonthDay(dateString) {
+    const date = parseDateKey(dateString);
+    return `${date.getMonth() + 1}月${date.getDate()}日`;
+  }
+
+  function routineStatus(routine) {
+    if (Number(routine.completedCount) >= Number(routine.totalCount)) {
+      return {
+        completed: true,
+        stage: "completed",
+        label: "已完成",
+        nextStart: null,
+        nextEnd: null,
+        remindDate: null
+      };
+    }
+    const lastDate = parseDateKey(routine.lastCompletedDate);
+    const nextStart = addDays(lastDate, Number(routine.minIntervalDays) || 0);
+    const nextEnd = addDays(lastDate, Number(routine.maxIntervalDays) || 0);
+    const remindDate = addDays(nextStart, -Number(routine.reminderLeadDays || 0));
+    const today = startOfDay();
+    let stage = "waiting";
+    let label = "等待预约提醒";
+    if (today >= remindDate && today < nextStart) {
+      stage = "booking";
+      label = "预约提醒";
+    } else if (today >= nextStart && today <= nextEnd) {
+      stage = "window";
+      label = "建议时间内";
+    } else if (today > nextEnd) {
+      stage = "overdue";
+      label = "已超过建议日期";
+    }
+    return {
+      completed: false,
+      stage,
+      label,
+      nextStart,
+      nextEnd,
+      remindDate
+    };
+  }
+
+  function activeRoutineAlerts() {
+    return state.routines
+      .map((routine) => ({ routine, status: routineStatus(routine) }))
+      .filter((item) => ["booking", "window", "overdue"].includes(item.status.stage));
+  }
+
+  function renderRoutines() {
+    const routines = state.routines
+      .slice()
+      .sort((a, b) => {
+        const aDone = Number(a.completedCount) >= Number(a.totalCount);
+        const bDone = Number(b.completedCount) >= Number(b.totalCount);
+        if (aDone !== bDone) return Number(aDone) - Number(bDone);
+        return String(a.lastCompletedDate).localeCompare(String(b.lastCompletedDate));
+      });
+    if (!routines.length) {
+      $("#routineList").innerHTML = `<div class="routine-empty">暂无周期计划</div>`;
+      return;
+    }
+    $("#routineList").innerHTML = routines.map((routine) => {
+      const status = routineStatus(routine);
+      const completed = Number(routine.completedCount) || 0;
+      const total = Number(routine.totalCount) || 1;
+      const pct = Math.min(100, Math.round((completed / total) * 100));
+      const alert = ["booking", "window", "overdue"].includes(status.stage);
+      const intervalMin = (Number(routine.minIntervalDays) / 7).toFixed(Number(routine.minIntervalDays) % 7 === 0 ? 0 : 1);
+      const intervalMax = (Number(routine.maxIntervalDays) / 7).toFixed(Number(routine.maxIntervalDays) % 7 === 0 ? 0 : 1);
+      return `
+        <article class="routine-card ${alert ? "is-active" : ""} ${status.completed ? "is-completed" : ""}" data-edit-routine="${routine.id}" role="button" tabindex="0" aria-label="编辑周期计划 ${escapeHtml(routine.title)}">
+          <div class="routine-card-top">
+            <b>${escapeHtml(routine.title)}</b>
+            <span class="routine-status ${status.completed ? "done" : alert ? "alert" : ""}">${status.label}</span>
+          </div>
+          ${status.completed
+            ? `<div class="routine-window">${icon("i-check")}已完成全部 ${total} 次</div>`
+            : `<div class="routine-window">${icon("i-calendar")}第 ${completed + 1} 次建议：${formatMonthDay(dateKey(status.nextStart))}—${formatMonthDay(dateKey(status.nextEnd))}</div>`}
+          <div class="routine-meta">
+            <span>间隔 ${intervalMin}–${intervalMax} 周</span>
+            ${status.completed ? "" : `<span>${formatMonthDay(dateKey(status.remindDate))}开始提醒</span>`}
+            <span>最近一次 ${formatMonthDay(routine.lastCompletedDate)}</span>
+          </div>
+          <div class="routine-progress">
+            <div class="routine-progress-track"><i style="width:${pct}%"></i></div>
+            <b>${completed} / ${total}</b>
+          </div>
+          ${status.completed ? "" : `<button class="routine-log-btn" type="button" data-log-routine="${routine.id}">${icon("i-check")}记录本次完成</button>`}
+        </article>`;
+    }).join("");
+  }
+
+  function currentDailyEntry() {
+    const now = new Date();
+    const utcDay = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+    return DAILY_LIBRARY[((utcDay % DAILY_LIBRARY.length) + DAILY_LIBRARY.length) % DAILY_LIBRARY.length];
+  }
+
+  function renderDailyRead() {
+    const entry = currentDailyEntry();
+    const excerpt = entry.body.length > 92 ? `${entry.body.slice(0, 92)}…` : entry.body;
+    $("#dailyReadCategory").textContent = entry.category;
+    $("#dailyReadTitle").textContent = entry.title;
+    $("#dailyReadExcerpt").textContent = excerpt;
+    $("#dailyReadSource").textContent = entry.source;
+    $("#dailyModalCategory").textContent = entry.category;
+    $("#dailyModalTitle").textContent = entry.title;
+    $("#dailyModalBody").textContent = entry.body;
+    $("#dailyModalSource").textContent = `资料说明：${entry.source}`;
   }
 
   function homeEventMarkup(reminder) {
@@ -535,12 +806,11 @@
     const current = currentScheduleTab === "upcoming" ? pending : done;
     const currentTodos = currentScheduleTab === "upcoming" ? pendingTodos : doneTodos;
     const pendingTotal = pending.length + pendingTodos.length;
-    const upcomingCount = pending.filter((item) => daysUntil(item.date) <= 7).length
-      + pendingTodos.filter((todo) => daysUntil(todo.date) <= 7).length;
+    const routineCount = state.routines.filter((routine) => Number(routine.completedCount) < Number(routine.totalCount)).length;
 
     $("#pendingTabCount").textContent = pendingTotal;
-    $("#scheduleSummaryTitle").textContent = pendingTotal
-      ? `近期有 ${upcomingCount} 件待办事务`
+    $("#scheduleSummaryTitle").textContent = pendingTotal + routineCount
+      ? `共有 ${pendingTotal + routineCount} 项未完成事项`
       : "近期没有待办事项";
     if (pending[0]) {
       const diff = Math.max(0, daysUntil(pending[0].date));
@@ -1289,6 +1559,127 @@
     showToast(`已删除计划「${todo.title}」`);
   }
 
+  function openRoutineForm(editId = null) {
+    const routine = editId ? state.routines.find((item) => item.id === editId) : null;
+    editingRoutineId = routine?.id || null;
+    const defaults = routine || {
+      title: "",
+      totalCount: 5,
+      completedCount: 0,
+      lastCompletedDate: dateKey(new Date()),
+      minIntervalDays: 14,
+      maxIntervalDays: 21,
+      reminderLeadDays: 7,
+      note: ""
+    };
+    $("#routineFormTitle").textContent = routine ? "编辑周期计划" : "新建周期计划";
+    $("#routineTitleInput").value = defaults.title;
+    $("#routineTotalInput").value = defaults.totalCount;
+    $("#routineCompletedInput").value = defaults.completedCount;
+    $("#routineLastDateInput").value = defaults.lastCompletedDate;
+    $("#routineMinWeeksInput").value = Number(defaults.minIntervalDays) / 7;
+    $("#routineMaxWeeksInput").value = Number(defaults.maxIntervalDays) / 7;
+    $("#routineLeadDaysInput").value = defaults.reminderLeadDays;
+    $("#routineNoteInput").value = defaults.note || "";
+    $("#deleteRoutineBtn").hidden = !routine;
+    $("#saveRoutinePrimary span").textContent = routine ? "保存修改" : "保存周期计划";
+    openLayer("routine");
+    setTimeout(() => $("#routineTitleInput").focus(), 360);
+  }
+
+  function saveRoutine() {
+    const title = $("#routineTitleInput").value.trim();
+    const totalCount = Number($("#routineTotalInput").value);
+    const completedCount = Number($("#routineCompletedInput").value);
+    const lastCompletedDate = $("#routineLastDateInput").value;
+    const minWeeks = Number($("#routineMinWeeksInput").value);
+    const maxWeeks = Number($("#routineMaxWeeksInput").value);
+    const reminderLeadDays = Number($("#routineLeadDaysInput").value);
+    if (!title) {
+      showToast("请输入事项名称", "error");
+      return;
+    }
+    if (!Number.isInteger(totalCount) || totalCount < 1 || !Number.isInteger(completedCount) || completedCount < 0 || completedCount > totalCount) {
+      showToast("请填写正确的总次数和已完成次数", "error");
+      return;
+    }
+    if (!lastCompletedDate || !Number.isFinite(minWeeks) || !Number.isFinite(maxWeeks) || minWeeks <= 0 || maxWeeks < minWeeks) {
+      showToast("请核对最近日期和间隔周数", "error");
+      return;
+    }
+    if (!Number.isFinite(reminderLeadDays) || reminderLeadDays < 0) {
+      showToast("提前提醒天数不能小于 0", "error");
+      return;
+    }
+    const existing = editingRoutineId
+      ? state.routines.find((item) => item.id === editingRoutineId)
+      : null;
+    const routine = {
+      id: existing?.id || uid("routine"),
+      title,
+      totalCount,
+      completedCount,
+      lastCompletedDate,
+      minIntervalDays: Math.round(minWeeks * 7),
+      maxIntervalDays: Math.round(maxWeeks * 7),
+      reminderLeadDays: Math.round(reminderLeadDays),
+      note: $("#routineNoteInput").value.trim(),
+      notifiedKey: null,
+      createdAt: existing?.createdAt || Date.now()
+    };
+    if (existing) Object.assign(existing, routine);
+    else state.routines.push(routine);
+    editingRoutineId = null;
+    saveState();
+    renderAll();
+    closeLayer("routine");
+    showToast(existing ? `已更新周期计划「${title}」` : `已创建周期计划「${title}」`);
+    checkDueNotifications();
+  }
+
+  function deleteEditingRoutine() {
+    const routine = state.routines.find((item) => item.id === editingRoutineId);
+    if (!routine) return;
+    if (!window.confirm(`确定删除周期计划「${routine.title}」吗？`)) return;
+    state.routines = state.routines.filter((item) => item.id !== editingRoutineId);
+    editingRoutineId = null;
+    saveState();
+    renderAll();
+    closeLayer("routine");
+    showToast(`已删除周期计划「${routine.title}」`);
+  }
+
+  function openRoutineLog(id) {
+    const routine = state.routines.find((item) => item.id === id);
+    if (!routine) return;
+    loggingRoutineId = id;
+    $("#routineLogTitle").textContent = `记录「${routine.title}」`;
+    $("#routineLogSummary").textContent = `当前已完成 ${routine.completedCount} / ${routine.totalCount} 次。本次日期保存后，将按实际日期重新计算下一次建议时间窗。`;
+    $("#routineLogDateInput").value = dateKey(new Date());
+    openLayer("routineLog");
+  }
+
+  function saveRoutineLog() {
+    const routine = state.routines.find((item) => item.id === loggingRoutineId);
+    if (!routine) return;
+    const actualDate = $("#routineLogDateInput").value;
+    if (!actualDate || actualDate < routine.lastCompletedDate) {
+      showToast("本次日期不能早于最近一次日期", "error");
+      return;
+    }
+    routine.lastCompletedDate = actualDate;
+    routine.completedCount = Math.min(Number(routine.totalCount), Number(routine.completedCount) + 1);
+    routine.notifiedKey = null;
+    loggingRoutineId = null;
+    saveState();
+    renderAll();
+    closeLayer("routineLog");
+    const finished = Number(routine.completedCount) >= Number(routine.totalCount);
+    showToast(finished
+      ? `「${routine.title}」已完成全部 ${routine.totalCount} 次`
+      : `已记录第 ${routine.completedCount} 次，下一次按 ${formatMonthDay(actualDate)} 重新计算`);
+  }
+
   function toggleTodoDone(id) {
     const todo = state.todos.find((item) => item.id === id);
     if (!todo) return;
@@ -1824,6 +2215,30 @@
         changed = true;
       }
     });
+    state.routines.forEach((routine) => {
+      const status = routineStatus(routine);
+      if (!["booking", "window", "overdue"].includes(status.stage)) return;
+      const notifyKey = `${status.stage}|${routine.lastCompletedDate}|${routine.completedCount}`;
+      if (routine.notifiedKey === notifyKey) return;
+      const nextCount = Number(routine.completedCount) + 1;
+      const startText = formatMonthDay(dateKey(status.nextStart));
+      const endText = formatMonthDay(dateKey(status.nextEnd));
+      const title = status.stage === "booking"
+        ? `${routine.title}：预约下一次`
+        : status.stage === "window" ? `${routine.title}：进入建议时间窗` : `${routine.title}：已超过建议日期`;
+      const body = status.stage === "booking"
+        ? `第 ${nextCount}/${routine.totalCount} 次建议在 ${startText}—${endText} 完成。`
+        : status.stage === "window"
+          ? `第 ${nextCount}/${routine.totalCount} 次建议在 ${endText} 前完成。`
+          : `第 ${nextCount}/${routine.totalCount} 次已超过建议日期 ${endText}。`;
+      if ("Notification" in window && Notification.permission === "granted") {
+        try { new Notification(title, { body, tag: `routine-${routine.id}` }); } catch (_) {}
+      } else {
+        showToast(`${title}：${body}`);
+      }
+      routine.notifiedKey = notifyKey;
+      changed = true;
+    });
     if (changed) {
       saveState();
       renderAll();
@@ -1846,13 +2261,14 @@
   }
 
   function clearAllData() {
-    if (!window.confirm("将清空这台设备上的全部账目、今日计划、待办提醒与专注记录，且无法恢复。确定继续吗？")) return;
+    if (!window.confirm("将清空这台设备上的全部账目、今日计划、待办提醒、周期计划与专注记录，且无法恢复。确定继续吗？")) return;
     const emptyState = buildSeedState();
     state.version = emptyState.version;
     state.budget = emptyState.budget;
     state.transactions = [];
     state.reminders = [];
     state.todos = [];
+    state.routines = [];
     state.settings = emptyState.settings;
     state.focus = emptyState.focus;
     saveState();
@@ -1905,6 +2321,18 @@
       const editTodoTarget = event.target.closest("[data-edit-todo]");
       if (editTodoTarget) {
         openTodoEdit(editTodoTarget.dataset.editTodo);
+        return;
+      }
+
+      const routineLogTarget = event.target.closest("[data-log-routine]");
+      if (routineLogTarget) {
+        openRoutineLog(routineLogTarget.dataset.logRoutine);
+        return;
+      }
+
+      const editRoutineTarget = event.target.closest("[data-edit-routine]");
+      if (editRoutineTarget) {
+        openRoutineForm(editRoutineTarget.dataset.editRoutine);
         return;
       }
 
@@ -2013,6 +2441,13 @@
     $("#saveTodoTop").addEventListener("click", saveTodoEdit);
     $("#saveTodoPrimary").addEventListener("click", saveTodoEdit);
     $("#deleteTodoBtn").addEventListener("click", deleteEditingTodo);
+    $("#addRoutineBtn").addEventListener("click", () => openRoutineForm());
+    $("#saveRoutineTop").addEventListener("click", saveRoutine);
+    $("#saveRoutinePrimary").addEventListener("click", saveRoutine);
+    $("#deleteRoutineBtn").addEventListener("click", deleteEditingRoutine);
+    $("#saveRoutineLogTop").addEventListener("click", saveRoutineLog);
+    $("#saveRoutineLogPrimary").addEventListener("click", saveRoutineLog);
+    $("#dailyReadCard").addEventListener("click", () => openLayer("dailyRead"));
     $("#todayPlanForm").addEventListener("submit", (event) => {
       event.preventDefault();
       const input = $("#todayPlanInput");
@@ -2102,7 +2537,7 @@
     $("#installBtnMobile").addEventListener("click", useInstallPrompt);
 
     document.addEventListener("keydown", (event) => {
-      if ((event.key === "Enter" || event.key === " ") && document.activeElement?.matches?.("[data-edit-todo], [data-edit-reminder], [data-edit-transaction]")) {
+      if ((event.key === "Enter" || event.key === " ") && document.activeElement?.matches?.("[data-edit-todo], [data-edit-routine], [data-edit-reminder], [data-edit-transaction], #dailyReadCard")) {
         event.preventDefault();
         document.activeElement.click();
         return;
